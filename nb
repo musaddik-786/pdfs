@@ -1,4 +1,4 @@
 SELECT column_name, is_nullable, data_type
 FROM information_schema.columns
-WHERE table_name = 'adjuster_findings'
+WHERE table_name = 'loss_estimation_outputs'
 ORDER BY ordinal_position;
