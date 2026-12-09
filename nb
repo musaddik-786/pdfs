@@ -1,11 +1,3 @@
-SELECT fnol_number, loss_type, loss_type_source, date_of_loss, time_of_loss,
-       area_affected, area_affected_rooms, area_affected_rooms_source,
-       occupancy_at_loss, sudden_vs_gradual, severity, overall_confidence
-FROM fnol_submissions
-ORDER BY created_at DESC LIMIT 1;
-
-
-
-SELECT claim_number, gw_claim_id, loss_type, short_description, policy_number
-FROM claims
-ORDER BY filed_at DESC LIMIT 1;
+curl -X POST http://localhost:7720/api/v1/update_claim_data/api/update_claim_data \
+  -H "Content-Type: application/json" \
+  -d '{"gw_claim_id": "cc:S1-fnXcWlEiHywwecRF9U"}'
