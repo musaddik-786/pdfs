@@ -1,7 +1,15 @@
-1.Get location-based risk units
-2.Get Riks Unit coverages
-3.Create Exposure
-4.Create Reserve
-5.Validate payment
-6.Create Payment
-7.Update FNOL data
+# Get the actual auth header value from .env (don't guess/hardcode it)
+grep GW_AUTHORIZATION .env
+
+curl -X POST "https://cc-sandbox-gwcpdev.hexaware.zeta1-andromeda.guidewire.net/rest/claim/v1/claims/cc:S1-fnXcWiEiHywwecRF9U/exposures/cc:SeN9R5NPkvRnqk6oor_Sz/validate" \
+  -H "Content-Type: application/json" \
+  -H "accept: application/json" \
+  -H "authorization: <AUTH_VALUE>" \
+  -d '{
+    "data": {
+      "attributes": {
+        "validateClaim": true,
+        "validationLevel": {"code": "payment"}
+      }
+    }
+  }'
