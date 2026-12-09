@@ -1,0 +1,18 @@
+Built the full negative-test package and sent it as negative_test_package.zip. It contains:
+
+/documents/ — 6 machine-readable PDFs, each watermarked "SYNTHETIC NEGATIVE TEST — NOT A REAL INSURANCE CLAIM":
+
+FNOL_William_David_NEG.pdf — loss date 2026-11-28 (conflicts with claim record & driver statement)
+Driver_Statement_William_David_NEG.pdf — loss date 2026-11-18, matches claim description
+Policy_Data_Coverage_William_David_NEG.pdf — active comprehensive glass coverage, $250 deductible
+Repair_Estimate_William_David_NEG.pdf — windshield + recalibration, total $1,250
+Vendor_Bill_William_David_NEG.pdf — same work, total $3,250 (conflicts with estimate)
+Investigation_Report_William_David_NEG.pdf — confirms the star crack near the sensor, but states the road-debris cause could not be confirmed
+
+/photos/ — your 5 original windshield/crack/interior images (converted to JPEG) plus a 6th generated "unrelated" placeholder image for unrelated-image-detection testing.
+
+claim-data.json — structured record of the claim, matching/unrelated image names, and every deliberate conflict.
+
+README.md — the test steps and a signal table.
+
+test-results-template.csv — a scorecard to log what the pipeline catches vs. misses.
