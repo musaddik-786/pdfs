@@ -1,31 +1,6 @@
-`{"detail":"Not Found"}` with nothing else is a plain FastAPI 404 — that means the **route itself** didn't match this time, which is different from the earlier `"No claim found in the local database..."` message (that one came from inside our handler, meaning the route *did* match, it just didn't find the row). Something changed about the server between the two attempts.
-
-Let's check what's actually running right now:
-
-```bash
-curl http://localhost:7720/health
-```
-
-and
-
-```bash
-curl http://localhost:7720/api/v1/update_claim_data/docs
-```
-
-**What I suspect:** earlier I saw two separate `python3 MCP` entries in your Ports/session panel. If an *older* `main.py` process (started before `update_claim_data` was added, or a stale process holding port 7720 from an earlier run) is the one actually bound to port 7720 right now, it would have no `update_claim_data` route registered at all — hence a generic 404 instead of your app's own error message.
-
-If `/health` comes back **without** `"update_claim_data"` in its `sub_apps` list, that confirms it — you're talking to a stale server process. Kill whatever's on port 7720 and restart `main.py` fresh:
-
-```bash
-# find what's holding the port
-sudo lsof -i :7720
-# or
-ss -tlnp | grep 7720
-```
-
-Kill that PID, then restart cleanly:
-```bash
-python3 main.py
-```
-
-Run the `/health` check first and paste what it says — that'll confirm or rule this out in one step.
+(venv) azureuser@slm-ft-t4:~/Musaddique/AgentVerse_Claims_Solution/AgentVerse_Claims_Solution/Jarvis_claims_agents_v3_copy_new/PolicyholderAgents/MCP$ curl -X POST http://localhost:7720/api/v1/update_claim_data/api/update_claim_data   -H "Content-Type: application/json"   -d '{"gw_claim_id": "cc:S1-fnXcWiEiHywwecRF9U"}'
+curl: (7) Failed to connect to localhost port 7720 after 0 ms: Couldn't connect to server
+(venv) azureuser@slm-ft-t4:~/Musaddique/AgentVerse_Claims_Solution/AgentVerse_Claims_Solution/Jarvis_claims_agents_v3_copy_new/PolicyholderAgents/MCP$ curl -X POST http://localhost:3320/api/v1/u
+pdate_claim_data/api/update_claim_data   -H "Content-Type: application/json"   -d '{"gw_claim_id"
+: "cc:S1-fnXcWiEiHywwecRF9U"}'
+{"success":true,"claim_number":"000-00-000337","gw_claim_id":"cc:S1-fnXcWiEiHywwecRF9U","updated_fields":["lossCause","lossLocation","DwellingIncident"]}(venv) azureuser@slm-ft-t4:~/Musaddique/AgentVerse_Claims_Solution/AgentVerse_Claims_Solution/Jarvis_claims_agents_v3_copy_new/PolicyholderAgents/MCP$ 
