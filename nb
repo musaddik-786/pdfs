@@ -1,3 +1,12 @@
-curl -X POST http://localhost:7720/api/v1/update_claim_data/api/update_claim_data \
-  -H "Content-Type: application/json" \
-  -d '{"gw_claim_id": "cc:S1-fnXcWlEiHywwecRF9U"}'
+cd /home/azureuser/Musaddique/AgentVerse_Claims_Solution/Jarvis_claims_agents_v3_copy_new/PolicyholderAgents/MCP
+python3 -c "
+import sys
+sys.path.insert(0, 'common')
+from db import get_db_connection, PG_HOST, PG_DATABASE, row_to_dict
+print('Connected to:', PG_HOST, PG_DATABASE)
+conn = get_db_connection()
+cur = conn.cursor()
+cur.execute(\"SELECT claim_number, gw_claim_id FROM claims WHERE gw_claim_id = %s\", ('cc:S1-fnXcWlEiHywwecRF9U',))
+print(row_to_dict(cur.fetchone()))
+conn.close()
+"
