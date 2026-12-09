@@ -1,33 +1,3 @@
-(venv) azureuser@slm-ft-t4:~/Musaddique/AgentVerse_Claims_Solution/AgentVerse_Claims_Solution/Jarvis_claims_agents_v3_copy_new/PolicyholderAgents/MCP$ python3 main.py 
-/home/azureuser/Musaddique/AgentVerse_Claims_Solution/AgentVerse_Claims_Solution/Jarvis_claims_agents_v3_copy_new/PolicyholderAgents/MCP/main.py:314: DeprecationWarning: 
-        on_event is deprecated, use lifespan event handlers instead.
-
-        Read more about it in the
-        [FastAPI docs for Lifespan Events](https://fastapi.tiangolo.com/advanced/events/).
-        
-  @app.on_event("startup")
-INFO:     Started server process [112140]
-INFO:     Waiting for application startup.
-INFO:     Application startup complete.
-INFO:     Uvicorn running on http://0.0.0.0:3320 (Press CTRL+C to quit)
-INFO:     127.0.0.1:59516 - "POST /api/v1/update_claim_data/api/update_claim_data HTTP/1.1" 200 OK
-Guidewire CC POST /claim/v1/claims/cc:S1-fnXcWiEiHywwecRF9U/reserve-sets → HTTP 400: {"status":400,"errorCode":"gw.api.rest.exceptions.BadInputException","userMessage":"Validation issues when attempting to perform action","developerMessage":"Validation issues when attempting to perform action. See the details elements for exact details of the issues.","details":[{"message":"You don't have the authority to submit this item for approval"}]}
-Guidewire payment flow failed for claim cc:S1-fnXcWiEiHywwecRF9U
-Traceback (most recent call last):
-  File "/home/azureuser/Musaddique/AgentVerse_Claims_Solution/AgentVerse_Claims_Solution/Jarvis_claims_agents_v3_copy_new/PolicyholderAgents/MCP/update_claim_data_mcp/../process_claim_payment_mcp/handler.py", line 357, in process_claim_payment
-    results["steps"]["reserve_set"] = _create_reserve_set(
-                                      ^^^^^^^^^^^^^^^^^^^^
-  File "/home/azureuser/Musaddique/AgentVerse_Claims_Solution/AgentVerse_Claims_Solution/Jarvis_claims_agents_v3_copy_new/PolicyholderAgents/MCP/update_claim_data_mcp/../process_claim_payment_mcp/handler.py", line 234, in _create_reserve_set
-    return guidewire_client.create_reserve_set(gw_claim_id, payload)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/azureuser/Musaddique/AgentVerse_Claims_Solution/AgentVerse_Claims_Solution/Jarvis_claims_agents_v3_copy_new/PolicyholderAgents/MCP/policy_coverage_mcp/guidewire_client.py", line 245, in create_reserve_set
-    return _cc_post(f"/claim/v1/claims/{quote(claim_id, safe=':')}/reserve-sets", payload)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/azureuser/Musaddique/AgentVerse_Claims_Solution/AgentVerse_Claims_Solution/Jarvis_claims_agents_v3_copy_new/PolicyholderAgents/MCP/policy_coverage_mcp/guidewire_client.py", line 71, in _cc_post
-    _raise_for_status(resp, "CC POST", uri)
-  File "/home/azureuser/Musaddique/AgentVerse_Claims_Solution/AgentVerse_Claims_Solution/Jarvis_claims_agents_v3_copy_new/PolicyholderAgents/MCP/policy_coverage_mcp/guidewire_client.py", line 89, in _raise_for_status
-    resp.raise_for_status()
-  File "/home/azureuser/Musaddique/AgentVerse_Claims_Solution/AgentVerse_Claims_Solution/venv/lib/python3.12/site-packages/requests/models.py", line 1167, in raise_for_status
-    raise HTTPError(http_error_msg, response=self)
-requests.exceptions.HTTPError: 400 Client Error:  for url: https://cc-sandbox-gwcpdev.hexaware.zeta1-andromeda.guidewire.net/rest/claim/v1/claims/cc:S1-fnXcWiEiHywwecRF9U/reserve-sets
-INFO:     127.0.0.1:47720 - "POST /api/v1/process_claim_payment/process_claim_payment HTTP/1.1" 200 OK
+UPDATE adjuster_findings
+SET adjusted_reserve = 8000.00
+WHERE claim_id = '000-00-000337';
