@@ -1,11 +1,18 @@
-INSERT INTO adjuster_findings (claim_id, adjusted_reserve, findings_date)
-VALUES ('000-00-000337', 15000.00, NOW());
+`adjuster_findings.adjuster_name` is a required (NOT NULL) column in this live schema — just add a value for it:
+
+```sql
+INSERT INTO adjuster_findings (claim_id, adjuster_name, adjusted_reserve, findings_date)
+VALUES ('000-00-000337', 'Trevor Gunderson', 15000.00, NOW());
 
 INSERT INTO loss_estimation_outputs (claim_id, net_payable, created_at)
 VALUES ('000-00-000337', 12000.00, NOW());
+```
 
+(I used `Trevor Gunderson` since that's the adjuster already assigned to this claim per your ClaimCenter screenshot — purely cosmetic, any non-null string works since `process_claim_payment`'s handler never reads this column, only `adjusted_reserve`.)
 
-
+Run both INSERTs, then re-run the `process_claim_payment` curl from before:
+```bash
 curl -X POST http://localhost:3320/api/v1/process_claim_payment/process_claim_payment \
   -H "Content-Type: application/json" \
   -d '{"gw_claim_id": "cc:S1-fnXcWiEiHywwecRF9U"}'
+```
