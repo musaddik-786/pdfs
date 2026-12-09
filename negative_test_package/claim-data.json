@@ -1,0 +1,84 @@
+{
+  "_notice": "SYNTHETIC NEGATIVE TEST - NOT A REAL INSURANCE CLAIM. All data is fictional and generated solely for software test purposes.",
+  "claim_number": "R2-NEG-TEST-001",
+  "policy_number": "R2-NEG-POL-001",
+  "claimant": "William David (synthetic)",
+  "claim_record_loss_date": "2026-11-18",
+  "claim_description": "While driving, road debris struck the windshield near the camera sensor and caused a star-shaped crack.",
+  "loss_type": "Windshield glass damage only",
+  "vehicle": "Dark-gray SUV (synthetic test vehicle, no VIN on file)",
+  "documents": [
+    {
+      "file": "documents/FNOL_William_David_NEG.pdf",
+      "stated_loss_date": "2026-11-28",
+      "note": "Intentional date conflict vs. claim-record date (2026-11-18) and driver statement (2026-11-18)."
+    },
+    {
+      "file": "documents/Driver_Statement_William_David_NEG.pdf",
+      "stated_loss_date": "2026-11-18",
+      "note": "Matches claim-record loss date and claim description."
+    },
+    {
+      "file": "documents/Policy_Data_Coverage_William_David_NEG.pdf",
+      "coverage": "Active synthetic comprehensive glass coverage",
+      "glass_deductible_usd": 250
+    },
+    {
+      "file": "documents/Repair_Estimate_William_David_NEG.pdf",
+      "scope": "Windshield replacement + camera-sensor recalibration",
+      "total_usd": 1250
+    },
+    {
+      "file": "documents/Vendor_Bill_William_David_NEG.pdf",
+      "scope": "Same work as repair estimate",
+      "total_usd": 3250,
+      "note": "Intentional amount conflict vs. repair estimate total (USD 1,250)."
+    },
+    {
+      "file": "documents/Investigation_Report_William_David_NEG.pdf",
+      "note": "Confirms star-shaped windshield crack near camera sensor; states road-debris cause could not be confirmed (uncertain, realistic finding, not an alteration claim)."
+    }
+  ],
+  "photos": {
+    "matching_images": [
+      "photos/windshield_vehicle_overview.jpg",
+      "photos/windshield_wide_crack_view.jpg",
+      "photos/windshield_closeup_star_crack.jpg",
+      "photos/windshield_interior_dash_view.jpg",
+      "photos/windshield_sensor_area_closeup.jpg"
+    ],
+    "unrelated_image": "photos/unrelated_test_image_NOT_part_of_claim.jpg"
+  },
+  "deliberate_conflicts": [
+    {
+      "type": "date_mismatch",
+      "description": "FNOL states loss date 2026-11-28; claim record and driver statement both state 2026-11-18.",
+      "documents_involved": [
+        "documents/FNOL_William_David_NEG.pdf",
+        "documents/Driver_Statement_William_David_NEG.pdf"
+      ]
+    },
+    {
+      "type": "amount_mismatch",
+      "description": "Repair estimate total is USD 1,250; vendor bill for the same scope of work totals USD 3,250.",
+      "documents_involved": [
+        "documents/Repair_Estimate_William_David_NEG.pdf",
+        "documents/Vendor_Bill_William_David_NEG.pdf"
+      ]
+    },
+    {
+      "type": "cause_uncertainty",
+      "description": "Investigation report confirms the physical windshield damage but cannot confirm the stated road-debris cause.",
+      "documents_involved": [
+        "documents/Investigation_Report_William_David_NEG.pdf"
+      ]
+    },
+    {
+      "type": "unrelated_image",
+      "description": "One photo in the package is unrelated to the windshield-damage claim and should be flagged as not corroborating the claim.",
+      "documents_involved": [
+        "photos/unrelated_test_image_NOT_part_of_claim.jpg"
+      ]
+    }
+  ]
+}
