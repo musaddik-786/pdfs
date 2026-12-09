@@ -1,4 +1,4 @@
-cd /home/azureuser/Musaddique/AgentVerse_Claims_Solution/AgentVerse_Claims_Solution/Jarvis_claims_agents_v3_copy_new/PolicyholderAgents/MCP
+source ../venv/bin/activate
 python3 -c "
 import sys
 sys.path.insert(0, 'common')
