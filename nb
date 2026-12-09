@@ -1,1 +1,7 @@
-SELECT claim_id, adjusted_reserve FROM adjuster_findings WHERE claim_id = '000-00-000337' ORDER BY id DESC LIMIT 1;
+1.Get location-based risk units
+2.Get Riks Unit coverages
+3.Create Exposure
+4.Create Reserve
+5.Validate payment
+6.Create Payment
+7.Update FNOL data
