@@ -1,14 +1,3 @@
-(venv) azureuser@slm-ft-t4:~/Musaddique/AgentVerse_Claims_Solution/AgentVerse_Claims_Solution/Jarvis_claims_agents_v3_copy_new/PolicyholderAgents/MCP$ python3 -c "
-import sys
-sys.path.insert(0, 'common')
-from db import get_db_connection, row_to_dict
-conn = get_db_connection()
-cur = conn.cursor()
-cur.execute(\"SELECT claim_number, gw_claim_id FROM claims WHERE claim_number = %s\", ('000-00-000337',))
-row = row_to_dict(cur.fetchone())
-print('RAW ROW:', row)
-print('REPR of gw_claim_id:', repr(row['gw_claim_id']) if row else 'NO ROW FOUND')
-conn.close()
-"
-RAW ROW: {'claim_number': '000-00-000337', 'gw_claim_id': 'cc:S1-fnXcWiEiHywwecRF9U'}
-REPR of gw_claim_id: 'cc:S1-fnXcWiEiHywwecRF9U'
+curl -X POST http://localhost:7720/api/v1/update_claim_data/api/update_claim_data \
+  -H "Content-Type: application/json" \
+  -d '{"gw_claim_id": "cc:S1-fnXcWiEiHywwecRF9U"}'
