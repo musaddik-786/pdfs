@@ -1,4 +1,27 @@
-SELECT column_name, is_nullable, data_type
-FROM information_schema.columns
-WHERE table_name = 'loss_estimation_outputs'
-ORDER BY ordinal_position;
+Good news — `loss_estimation_outputs` only requires `claim_id` (NOT NULL); everything else is nullable. So that second INSERT I gave you earlier was already fine and should have gone through without error.
+
+Run both of these now:
+
+```sql
+INSERT INTO adjuster_findings (
+    claim_id, adjuster_name, cause_of_loss, coverage_confirmed,
+    fraud_risk, repair_vs_replace, adjusted_reserve, findings_date
+)
+VALUES (
+    '000-00-000337', 'Trevor Gunderson', 'Water damage', 'Yes',
+    'Low', 'Repair', 15000.00, NOW()
+);
+
+INSERT INTO loss_estimation_outputs (claim_id, net_payable, created_at)
+VALUES ('000-00-000337', 12000.00, NOW());
+```
+
+Once both succeed, run the `process_claim_payment` curl:
+
+```bash
+curl -X POST http://localhost:3320/api/v1/process_claim_payment/process_claim_payment \
+  -H "Content-Type: application/json" \
+  -d '{"gw_claim_id": "cc:S1-fnXcWiEiHywwecRF9U"}'
+```
+
+Paste the response (success or error) and I'll check it against the expected steps.
