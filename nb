@@ -1,3 +1,4 @@
-curl -X POST http://localhost:7720/api/v1/update_claim_data/api/update_claim_data \
+(venv) azureuser@slm-ft-t4:~/Musaddique/AgentVerse_Claims_Solution/AgentVerse_Claims_Solution/Jarvis_claims_agents_v3_copy_new/PolicyholderAgents/MCP$ curl -X POST http://localhost:7720/api/v1/update_claim_data/api/update_claim_data \
   -H "Content-Type: application/json" \
   -d '{"gw_claim_id": "cc:S1-fnXcWiEiHywwecRF9U"}'
+{"detail":"Not Found"}(venv) azureuser@slm-ft-t4:~/Musaddique/AgentVerse_Claims_Solution/AgentVerse_Claims_Solution/Jarvis_claims_agents_v3_copy_new/PolicyholderAgents/MCP$ 
