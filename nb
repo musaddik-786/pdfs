@@ -1,12 +1,12 @@
-source ../venv/bin/activate
 python3 -c "
 import sys
 sys.path.insert(0, 'common')
-from db import get_db_connection, PG_HOST, PG_DATABASE, row_to_dict
-print('Connected to:', PG_HOST, PG_DATABASE)
+from db import get_db_connection, row_to_dict
 conn = get_db_connection()
 cur = conn.cursor()
-cur.execute(\"SELECT claim_number, gw_claim_id FROM claims WHERE gw_claim_id = %s\", ('cc:S1-fnXcWlEiHywwecRF9U',))
-print(row_to_dict(cur.fetchone()))
+cur.execute(\"SELECT claim_number, gw_claim_id FROM claims WHERE claim_number = %s\", ('000-00-000337',))
+row = row_to_dict(cur.fetchone())
+print('RAW ROW:', row)
+print('REPR of gw_claim_id:', repr(row['gw_claim_id']) if row else 'NO ROW FOUND')
 conn.close()
 "
