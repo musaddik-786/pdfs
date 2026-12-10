@@ -1,399 +1,49 @@
-azureuser@slm-ft-t4:~/Musaddique$ cd AgentVerse_Claims_Solution/
-azureuser@slm-ft-t4:~/Musaddique/AgentVerse_Claims_Solution$ cd AgentVerse_Claims_Solution/
-azureuser@slm-ft-t4:~/Musaddique/AgentVerse_Claims_Solution/AgentVerse_Claims_Solution$ source venv/bin/activate
-(venv) azureuser@slm-ft-t4:~/Musaddique/AgentVerse_Claims_Solution/AgentVerse_Claims_Solution$ cd Po
-bash: cd: Po: No such file or directory
-(venv) azureuser@slm-ft-t4:~/Musaddique/AgentVerse_Claims_Solution/AgentVerse_Claims_Solution$ cd Jarvis_claims_agents_v3_copy_new/
-(venv) azureuser@slm-ft-t4:~/Musaddique/AgentVerse_Claims_Solution/AgentVerse_Claims_Solution/Jarvis_claims_agents_v3_copy_new$ cd PolicyholderAgents/
-(venv) azureuser@slm-ft-t4:~/Musaddique/AgentVerse_Claims_Solution/AgentVerse_Claims_Solution/Jarvis_claims_agents_v3_copy_new/PolicyholderAgents$ cd MCP/
-(venv) azureuser@slm-ft-t4:~/Musaddique/AgentVerse_Claims_Solution/AgentVerse_Claims_Solution/Jarvis_claims_agents_v3_copy_new/PolicyholderAgents/MCP$ python3 main.py 
-/home/azureuser/Musaddique/AgentVerse_Claims_Solution/AgentVerse_Claims_Solution/Jarvis_claims_agents_v3_copy_new/PolicyholderAgents/MCP/main.py:314: DeprecationWarning: 
-        on_event is deprecated, use lifespan event handlers instead.
+This is the exact same bug we already root-caused and fixed — but it's recurring because you're running it from a **third, separate copy** of the codebase (`~/Musaddique/AgentVerse_Claims_Solution/.../Jarvis_claims_agents_v3_copy_new/...` on `sla-ft-t4`), which never got the `cleanup_draft_fnols_for_policy` patch. Only the Final_code copy (Windows) and the `DeployAgentVerseSolution` VM got it so far — this `sla-ft-t4` `Musaddique` copy is a different checkout that's still running the old unconditional-delete logic.
 
-        Read more about it in the
-        [FastAPI docs for Lifespan Events](https://fastapi.tiangolo.com/advanced/events/).
-        
-  @app.on_event("startup")
-INFO:     Started server process [12689]
-INFO:     Waiting for application startup.
-INFO:     Application startup complete.
-INFO:     Uvicorn running on http://0.0.0.0:3320 (Press CTRL+C to quit)
-INFO:     127.0.0.1:44928 - "POST /api/v1/policy_coverage/gw_search_policy HTTP/1.1" 200 OK
-INFO:     127.0.0.1:44932 - "POST /api/v1/policy_coverage/save_policy_details HTTP/1.1" 200 OK
-INFO:     127.0.0.1:35248 - "POST /api/v1/voice_text_intake/mcp HTTP/1.1" 200 OK
-INFO:     127.0.0.1:35254 - "POST /api/v1/document_submission/mcp HTTP/1.1" 200 OK
-INFO:     127.0.0.1:35256 - "POST /api/v1/policy_coverage/mcp HTTP/1.1" 200 OK
-INFO:     127.0.0.1:35272 - "POST /api/v1/duplicate_check/mcp HTTP/1.1" 200 OK
-INFO:     127.0.0.1:35280 - "POST /api/v1/claim_readiness/mcp HTTP/1.1" 200 OK
-INFO:     127.0.0.1:35292 - "POST /api/v1/segmentation/mcp HTTP/1.1" 200 OK
-INFO:     127.0.0.1:35308 - "POST /api/v1/claim_status/mcp HTTP/1.1" 200 OK
-INFO:     127.0.0.1:35314 - "POST /api/v1/communication/mcp HTTP/1.1" 200 OK
-INFO:     127.0.0.1:35322 - "POST /api/v1/feedback/mcp HTTP/1.1" 200 OK
-INFO:     127.0.0.1:35248 - "POST /api/v1/voice_text_intake/mcp HTTP/1.1" 202 Accepted
-INFO:     127.0.0.1:35254 - "POST /api/v1/document_submission/mcp HTTP/1.1" 202 Accepted
-INFO:     127.0.0.1:35256 - "POST /api/v1/policy_coverage/mcp HTTP/1.1" 202 Accepted
-INFO:     127.0.0.1:35272 - "POST /api/v1/duplicate_check/mcp HTTP/1.1" 202 Accepted
-INFO:     127.0.0.1:35280 - "POST /api/v1/claim_readiness/mcp HTTP/1.1" 202 Accepted
-INFO:     127.0.0.1:35292 - "POST /api/v1/segmentation/mcp HTTP/1.1" 202 Accepted
-INFO:     127.0.0.1:35308 - "POST /api/v1/claim_status/mcp HTTP/1.1" 202 Accepted
-INFO:     127.0.0.1:35314 - "POST /api/v1/communication/mcp HTTP/1.1" 202 Accepted
-INFO:     127.0.0.1:35322 - "POST /api/v1/feedback/mcp HTTP/1.1" 202 Accepted
-INFO:     127.0.0.1:35354 - "POST /api/v1/voice_text_intake/mcp HTTP/1.1" 200 OK
-INFO:     127.0.0.1:35354 - "DELETE /api/v1/voice_text_intake/mcp HTTP/1.1" 200 OK
-Error in standalone SSE writer
-Traceback (most recent call last):
-  File "/home/azureuser/Musaddique/AgentVerse_Claims_Solution/AgentVerse_Claims_Solution/venv/lib/python3.12/site-packages/mcp/server/streamable_http.py", line 765, in standalone_sse_writer
-    async for event_message in standalone_stream_reader:
-  File "/home/azureuser/Musaddique/AgentVerse_Claims_Solution/AgentVerse_Claims_Solution/venv/lib/python3.12/site-packages/anyio/abc/_streams.py", line 37, in __anext__
-    return await self.receive()
-           ^^^^^^^^^^^^^^^^^^^^
-  File "/home/azureuser/Musaddique/AgentVerse_Claims_Solution/AgentVerse_Claims_Solution/venv/lib/python3.12/site-packages/anyio/streams/memory.py", line 141, in receive
-    raise ClosedResourceError from None
-anyio.ClosedResourceError
-INFO:     127.0.0.1:35366 - "POST /api/v1/document_submission/mcp HTTP/1.1" 200 OK
-INFO:     127.0.0.1:35428 - "POST /api/v1/policy_coverage/mcp HTTP/1.1" 200 OK
-INFO:     127.0.0.1:35366 - "DELETE /api/v1/document_submission/mcp HTTP/1.1" 200 OK
-INFO:     127.0.0.1:35444 - "POST /api/v1/duplicate_check/mcp HTTP/1.1" 200 OK
-INFO:     127.0.0.1:35456 - "POST /api/v1/claim_readiness/mcp HTTP/1.1" 200 OK
-INFO:     127.0.0.1:35470 - "POST /api/v1/segmentation/mcp HTTP/1.1" 200 OK
-ERROR:mcp.server.streamable_http:Error in standalone SSE writer
-Traceback (most recent call last):
-  File "/home/azureuser/Musaddique/AgentVerse_Claims_Solution/AgentVerse_Claims_Solution/venv/lib/python3.12/site-packages/mcp/server/streamable_http.py", line 765, in standalone_sse_writer
-    async for event_message in standalone_stream_reader:
-  File "/home/azureuser/Musaddique/AgentVerse_Claims_Solution/AgentVerse_Claims_Solution/venv/lib/python3.12/site-packages/anyio/abc/_streams.py", line 37, in __anext__
-    return await self.receive()
-           ^^^^^^^^^^^^^^^^^^^^
-  File "/home/azureuser/Musaddique/AgentVerse_Claims_Solution/AgentVerse_Claims_Solution/venv/lib/python3.12/site-packages/anyio/streams/memory.py", line 141, in receive
-    raise ClosedResourceError from None
-anyio.ClosedResourceError
-INFO:     127.0.0.1:35486 - "POST /api/v1/communication/mcp HTTP/1.1" 200 OK
-INFO:     127.0.0.1:35502 - "POST /api/v1/claim_status/mcp HTTP/1.1" 200 OK
-INFO:     127.0.0.1:35510 - "POST /api/v1/feedback/mcp HTTP/1.1" 200 OK
-INFO:     127.0.0.1:35428 - "DELETE /api/v1/policy_coverage/mcp HTTP/1.1" 200 OK
-ERROR:mcp.server.streamable_http:Error in standalone SSE writer
-Traceback (most recent call last):
-  File "/home/azureuser/Musaddique/AgentVerse_Claims_Solution/AgentVerse_Claims_Solution/venv/lib/python3.12/site-packages/mcp/server/streamable_http.py", line 765, in standalone_sse_writer
-    async for event_message in standalone_stream_reader:
-  File "/home/azureuser/Musaddique/AgentVerse_Claims_Solution/AgentVerse_Claims_Solution/venv/lib/python3.12/site-packages/anyio/abc/_streams.py", line 37, in __anext__
-    return await self.receive()
-           ^^^^^^^^^^^^^^^^^^^^
-  File "/home/azureuser/Musaddique/AgentVerse_Claims_Solution/AgentVerse_Claims_Solution/venv/lib/python3.12/site-packages/anyio/streams/memory.py", line 141, in receive
-    raise ClosedResourceError from None
-anyio.ClosedResourceError
-INFO:     127.0.0.1:35348 - "GET /api/v1/policy_coverage/mcp HTTP/1.1" 200 OK
-INFO:     127.0.0.1:35444 - "DELETE /api/v1/duplicate_check/mcp HTTP/1.1" 200 OK
-ERROR:mcp.server.streamable_http:Error in standalone SSE writer
-Traceback (most recent call last):
-  File "/home/azureuser/Musaddique/AgentVerse_Claims_Solution/AgentVerse_Claims_Solution/venv/lib/python3.12/site-packages/mcp/server/streamable_http.py", line 765, in standalone_sse_writer
-    async for event_message in standalone_stream_reader:
-  File "/home/azureuser/Musaddique/AgentVerse_Claims_Solution/AgentVerse_Claims_Solution/venv/lib/python3.12/site-packages/anyio/abc/_streams.py", line 37, in __anext__
-    return await self.receive()
-           ^^^^^^^^^^^^^^^^^^^^
-  File "/home/azureuser/Musaddique/AgentVerse_Claims_Solution/AgentVerse_Claims_Solution/venv/lib/python3.12/site-packages/anyio/streams/memory.py", line 141, in receive
-    raise ClosedResourceError from None
-anyio.ClosedResourceError
-INFO:     127.0.0.1:35456 - "DELETE /api/v1/claim_readiness/mcp HTTP/1.1" 200 OK
-ERROR:mcp.server.streamable_http:Error in standalone SSE writer
-Traceback (most recent call last):
-  File "/home/azureuser/Musaddique/AgentVerse_Claims_Solution/AgentVerse_Claims_Solution/venv/lib/python3.12/site-packages/mcp/server/streamable_http.py", line 765, in standalone_sse_writer
-    async for event_message in standalone_stream_reader:
-  File "/home/azureuser/Musaddique/AgentVerse_Claims_Solution/AgentVerse_Claims_Solution/venv/lib/python3.12/site-packages/anyio/abc/_streams.py", line 37, in __anext__
-    return await self.receive()
-           ^^^^^^^^^^^^^^^^^^^^
-  File "/home/azureuser/Musaddique/AgentVerse_Claims_Solution/AgentVerse_Claims_Solution/venv/lib/python3.12/site-packages/anyio/streams/memory.py", line 141, in receive
-    raise ClosedResourceError from None
-anyio.ClosedResourceError
-INFO:     127.0.0.1:35470 - "DELETE /api/v1/segmentation/mcp HTTP/1.1" 200 OK
-INFO:     127.0.0.1:35382 - "GET /api/v1/duplicate_check/mcp HTTP/1.1" 200 OK
-ERROR:mcp.server.streamable_http:Error in standalone SSE writer
-Traceback (most recent call last):
-  File "/home/azureuser/Musaddique/AgentVerse_Claims_Solution/AgentVerse_Claims_Solution/venv/lib/python3.12/site-packages/mcp/server/streamable_http.py", line 765, in standalone_sse_writer
-    async for event_message in standalone_stream_reader:
-  File "/home/azureuser/Musaddique/AgentVerse_Claims_Solution/AgentVerse_Claims_Solution/venv/lib/python3.12/site-packages/anyio/abc/_streams.py", line 37, in __anext__
-    return await self.receive()
-           ^^^^^^^^^^^^^^^^^^^^
-  File "/home/azureuser/Musaddique/AgentVerse_Claims_Solution/AgentVerse_Claims_Solution/venv/lib/python3.12/site-packages/anyio/streams/memory.py", line 141, in receive
-    raise ClosedResourceError from None
-anyio.ClosedResourceError
-INFO:     127.0.0.1:35486 - "DELETE /api/v1/communication/mcp HTTP/1.1" 200 OK
-INFO:     127.0.0.1:35502 - "DELETE /api/v1/claim_status/mcp HTTP/1.1" 200 OK
-ERROR:mcp.server.streamable_http:Error in standalone SSE writer
-Traceback (most recent call last):
-  File "/home/azureuser/Musaddique/AgentVerse_Claims_Solution/AgentVerse_Claims_Solution/venv/lib/python3.12/site-packages/mcp/server/streamable_http.py", line 765, in standalone_sse_writer
-    async for event_message in standalone_stream_reader:
-  File "/home/azureuser/Musaddique/AgentVerse_Claims_Solution/AgentVerse_Claims_Solution/venv/lib/python3.12/site-packages/anyio/abc/_streams.py", line 37, in __anext__
-    return await self.receive()
-           ^^^^^^^^^^^^^^^^^^^^
-  File "/home/azureuser/Musaddique/AgentVerse_Claims_Solution/AgentVerse_Claims_Solution/venv/lib/python3.12/site-packages/anyio/streams/memory.py", line 141, in receive
-    raise ClosedResourceError from None
-anyio.ClosedResourceError
-ERROR:mcp.server.streamable_http:Error in standalone SSE writer
-Traceback (most recent call last):
-  File "/home/azureuser/Musaddique/AgentVerse_Claims_Solution/AgentVerse_Claims_Solution/venv/lib/python3.12/site-packages/mcp/server/streamable_http.py", line 765, in standalone_sse_writer
-    async for event_message in standalone_stream_reader:
-  File "/home/azureuser/Musaddique/AgentVerse_Claims_Solution/AgentVerse_Claims_Solution/venv/lib/python3.12/site-packages/anyio/abc/_streams.py", line 37, in __anext__
-    return await self.receive()
-           ^^^^^^^^^^^^^^^^^^^^
-  File "/home/azureuser/Musaddique/AgentVerse_Claims_Solution/AgentVerse_Claims_Solution/venv/lib/python3.12/site-packages/anyio/streams/memory.py", line 141, in receive
-    raise ClosedResourceError from None
-anyio.ClosedResourceError
-INFO:     127.0.0.1:35510 - "DELETE /api/v1/feedback/mcp HTTP/1.1" 200 OK
-ERROR:mcp.server.streamable_http:Error in standalone SSE writer
-Traceback (most recent call last):
-  File "/home/azureuser/Musaddique/AgentVerse_Claims_Solution/AgentVerse_Claims_Solution/venv/lib/python3.12/site-packages/mcp/server/streamable_http.py", line 765, in standalone_sse_writer
-    async for event_message in standalone_stream_reader:
-  File "/home/azureuser/Musaddique/AgentVerse_Claims_Solution/AgentVerse_Claims_Solution/venv/lib/python3.12/site-packages/anyio/abc/_streams.py", line 37, in __anext__
-    return await self.receive()
-           ^^^^^^^^^^^^^^^^^^^^
-  File "/home/azureuser/Musaddique/AgentVerse_Claims_Solution/AgentVerse_Claims_Solution/venv/lib/python3.12/site-packages/anyio/streams/memory.py", line 141, in receive
-    raise ClosedResourceError from None
-anyio.ClosedResourceError
-INFO:     127.0.0.1:35380 - "GET /api/v1/claim_readiness/mcp HTTP/1.1" 200 OK
-INFO:     127.0.0.1:55700 - "POST /api/v1/policy_coverage/mcp HTTP/1.1" 200 OK
-INFO:     127.0.0.1:55714 - "POST /api/v1/voice_text_intake/mcp HTTP/1.1" 200 OK
-INFO:     127.0.0.1:55748 - "POST /api/v1/communication/mcp HTTP/1.1" 200 OK
-INFO:     127.0.0.1:55762 - "POST /api/v1/feedback/mcp HTTP/1.1" 200 OK
-INFO:     127.0.0.1:55690 - "POST /api/v1/duplicate_check/mcp HTTP/1.1" 200 OK
-INFO:     127.0.0.1:55698 - "POST /api/v1/document_submission/mcp HTTP/1.1" 200 OK
-INFO:     127.0.0.1:55730 - "POST /api/v1/segmentation/mcp HTTP/1.1" 200 OK
-INFO:     127.0.0.1:55734 - "POST /api/v1/claim_status/mcp HTTP/1.1" 200 OK
-INFO:     127.0.0.1:55774 - "POST /api/v1/claim_readiness/mcp HTTP/1.1" 200 OK
-INFO:     127.0.0.1:55700 - "POST /api/v1/policy_coverage/mcp HTTP/1.1" 202 Accepted
-INFO:     127.0.0.1:55714 - "POST /api/v1/voice_text_intake/mcp HTTP/1.1" 202 Accepted
-INFO:     127.0.0.1:55748 - "POST /api/v1/communication/mcp HTTP/1.1" 202 Accepted
-INFO:     127.0.0.1:55762 - "POST /api/v1/feedback/mcp HTTP/1.1" 202 Accepted
-INFO:     127.0.0.1:55690 - "POST /api/v1/duplicate_check/mcp HTTP/1.1" 202 Accepted
-INFO:     127.0.0.1:55698 - "POST /api/v1/document_submission/mcp HTTP/1.1" 202 Accepted
-INFO:     127.0.0.1:55730 - "POST /api/v1/segmentation/mcp HTTP/1.1" 202 Accepted
-INFO:     127.0.0.1:55734 - "POST /api/v1/claim_status/mcp HTTP/1.1" 202 Accepted
-INFO:     127.0.0.1:55774 - "POST /api/v1/claim_readiness/mcp HTTP/1.1" 202 Accepted
-INFO:     127.0.0.1:55860 - "POST /api/v1/policy_coverage/mcp HTTP/1.1" 200 OK
-INFO:     127.0.0.1:55866 - "POST /api/v1/voice_text_intake/mcp HTTP/1.1" 200 OK
-INFO:     127.0.0.1:55882 - "POST /api/v1/communication/mcp HTTP/1.1" 200 OK
-INFO:     127.0.0.1:55884 - "POST /api/v1/feedback/mcp HTTP/1.1" 200 OK
-INFO:     127.0.0.1:55860 - "DELETE /api/v1/policy_coverage/mcp HTTP/1.1" 200 OK
-ERROR:mcp.server.streamable_http:Error in standalone SSE writer
-Traceback (most recent call last):
-  File "/home/azureuser/Musaddique/AgentVerse_Claims_Solution/AgentVerse_Claims_Solution/venv/lib/python3.12/site-packages/mcp/server/streamable_http.py", line 765, in standalone_sse_writer
-    async for event_message in standalone_stream_reader:
-  File "/home/azureuser/Musaddique/AgentVerse_Claims_Solution/AgentVerse_Claims_Solution/venv/lib/python3.12/site-packages/anyio/abc/_streams.py", line 37, in __anext__
-    return await self.receive()
-           ^^^^^^^^^^^^^^^^^^^^
-  File "/home/azureuser/Musaddique/AgentVerse_Claims_Solution/AgentVerse_Claims_Solution/venv/lib/python3.12/site-packages/anyio/streams/memory.py", line 141, in receive
-    raise ClosedResourceError from None
-anyio.ClosedResourceError
-INFO:     127.0.0.1:55900 - "POST /api/v1/document_submission/mcp HTTP/1.1" 200 OK
-INFO:     127.0.0.1:55904 - "POST /api/v1/duplicate_check/mcp HTTP/1.1" 200 OK
-INFO:     127.0.0.1:55866 - "DELETE /api/v1/voice_text_intake/mcp HTTP/1.1" 200 OK
-INFO:     127.0.0.1:55930 - "POST /api/v1/segmentation/mcp HTTP/1.1" 200 OK
-ERROR:mcp.server.streamable_http:Error in standalone SSE writer
-Traceback (most recent call last):
-  File "/home/azureuser/Musaddique/AgentVerse_Claims_Solution/AgentVerse_Claims_Solution/venv/lib/python3.12/site-packages/mcp/server/streamable_http.py", line 765, in standalone_sse_writer
-    async for event_message in standalone_stream_reader:
-  File "/home/azureuser/Musaddique/AgentVerse_Claims_Solution/AgentVerse_Claims_Solution/venv/lib/python3.12/site-packages/anyio/abc/_streams.py", line 37, in __anext__
-    return await self.receive()
-           ^^^^^^^^^^^^^^^^^^^^
-  File "/home/azureuser/Musaddique/AgentVerse_Claims_Solution/AgentVerse_Claims_Solution/venv/lib/python3.12/site-packages/anyio/streams/memory.py", line 141, in receive
-    raise ClosedResourceError from None
-anyio.ClosedResourceError
-INFO:     127.0.0.1:55938 - "POST /api/v1/claim_readiness/mcp HTTP/1.1" 200 OK
-INFO:     127.0.0.1:55920 - "POST /api/v1/claim_status/mcp HTTP/1.1" 200 OK
-INFO:     127.0.0.1:55882 - "DELETE /api/v1/communication/mcp HTTP/1.1" 200 OK
-ERROR:mcp.server.streamable_http:Error in standalone SSE writer
-Traceback (most recent call last):
-  File "/home/azureuser/Musaddique/AgentVerse_Claims_Solution/AgentVerse_Claims_Solution/venv/lib/python3.12/site-packages/mcp/server/streamable_http.py", line 765, in standalone_sse_writer
-    async for event_message in standalone_stream_reader:
-  File "/home/azureuser/Musaddique/AgentVerse_Claims_Solution/AgentVerse_Claims_Solution/venv/lib/python3.12/site-packages/anyio/abc/_streams.py", line 37, in __anext__
-    return await self.receive()
-           ^^^^^^^^^^^^^^^^^^^^
-  File "/home/azureuser/Musaddique/AgentVerse_Claims_Solution/AgentVerse_Claims_Solution/venv/lib/python3.12/site-packages/anyio/streams/memory.py", line 141, in receive
-    raise ClosedResourceError from None
-anyio.ClosedResourceError
-INFO:     127.0.0.1:55884 - "DELETE /api/v1/feedback/mcp HTTP/1.1" 200 OK
-ERROR:mcp.server.streamable_http:Error in standalone SSE writer
-Traceback (most recent call last):
-  File "/home/azureuser/Musaddique/AgentVerse_Claims_Solution/AgentVerse_Claims_Solution/venv/lib/python3.12/site-packages/mcp/server/streamable_http.py", line 765, in standalone_sse_writer
-    async for event_message in standalone_stream_reader:
-  File "/home/azureuser/Musaddique/AgentVerse_Claims_Solution/AgentVerse_Claims_Solution/venv/lib/python3.12/site-packages/anyio/abc/_streams.py", line 37, in __anext__
-    return await self.receive()
-           ^^^^^^^^^^^^^^^^^^^^
-  File "/home/azureuser/Musaddique/AgentVerse_Claims_Solution/AgentVerse_Claims_Solution/venv/lib/python3.12/site-packages/anyio/streams/memory.py", line 141, in receive
-    raise ClosedResourceError from None
-anyio.ClosedResourceError
-INFO:     127.0.0.1:55794 - "GET /api/v1/voice_text_intake/mcp HTTP/1.1" 200 OK
-INFO:     127.0.0.1:55798 - "GET /api/v1/communication/mcp HTTP/1.1" 200 OK
-INFO:     127.0.0.1:55802 - "GET /api/v1/feedback/mcp HTTP/1.1" 200 OK
-INFO:     127.0.0.1:55900 - "DELETE /api/v1/document_submission/mcp HTTP/1.1" 200 OK
-ERROR:mcp.server.streamable_http:Error in standalone SSE writer
-Traceback (most recent call last):
-  File "/home/azureuser/Musaddique/AgentVerse_Claims_Solution/AgentVerse_Claims_Solution/venv/lib/python3.12/site-packages/mcp/server/streamable_http.py", line 765, in standalone_sse_writer
-    async for event_message in standalone_stream_reader:
-  File "/home/azureuser/Musaddique/AgentVerse_Claims_Solution/AgentVerse_Claims_Solution/venv/lib/python3.12/site-packages/anyio/abc/_streams.py", line 37, in __anext__
-    return await self.receive()
-           ^^^^^^^^^^^^^^^^^^^^
-  File "/home/azureuser/Musaddique/AgentVerse_Claims_Solution/AgentVerse_Claims_Solution/venv/lib/python3.12/site-packages/anyio/streams/memory.py", line 141, in receive
-    raise ClosedResourceError from None
-anyio.ClosedResourceError
-INFO:     127.0.0.1:55904 - "DELETE /api/v1/duplicate_check/mcp HTTP/1.1" 200 OK
-ERROR:mcp.server.streamable_http:Error in standalone SSE writer
-Traceback (most recent call last):
-  File "/home/azureuser/Musaddique/AgentVerse_Claims_Solution/AgentVerse_Claims_Solution/venv/lib/python3.12/site-packages/mcp/server/streamable_http.py", line 765, in standalone_sse_writer
-    async for event_message in standalone_stream_reader:
-  File "/home/azureuser/Musaddique/AgentVerse_Claims_Solution/AgentVerse_Claims_Solution/venv/lib/python3.12/site-packages/anyio/abc/_streams.py", line 37, in __anext__
-    return await self.receive()
-           ^^^^^^^^^^^^^^^^^^^^
-  File "/home/azureuser/Musaddique/AgentVerse_Claims_Solution/AgentVerse_Claims_Solution/venv/lib/python3.12/site-packages/anyio/streams/memory.py", line 141, in receive
-    raise ClosedResourceError from None
-anyio.ClosedResourceError
-INFO:     127.0.0.1:55930 - "DELETE /api/v1/segmentation/mcp HTTP/1.1" 200 OK
-INFO:     127.0.0.1:55818 - "GET /api/v1/document_submission/mcp HTTP/1.1" 200 OK
-ERROR:mcp.server.streamable_http:Error in standalone SSE writer
-Traceback (most recent call last):
-  File "/home/azureuser/Musaddique/AgentVerse_Claims_Solution/AgentVerse_Claims_Solution/venv/lib/python3.12/site-packages/mcp/server/streamable_http.py", line 765, in standalone_sse_writer
-    async for event_message in standalone_stream_reader:
-  File "/home/azureuser/Musaddique/AgentVerse_Claims_Solution/AgentVerse_Claims_Solution/venv/lib/python3.12/site-packages/anyio/abc/_streams.py", line 37, in __anext__
-    return await self.receive()
-           ^^^^^^^^^^^^^^^^^^^^
-  File "/home/azureuser/Musaddique/AgentVerse_Claims_Solution/AgentVerse_Claims_Solution/venv/lib/python3.12/site-packages/anyio/streams/memory.py", line 141, in receive
-    raise ClosedResourceError from None
-anyio.ClosedResourceError
-INFO:     127.0.0.1:55814 - "GET /api/v1/duplicate_check/mcp HTTP/1.1" 200 OK
-INFO:     127.0.0.1:55938 - "DELETE /api/v1/claim_readiness/mcp HTTP/1.1" 200 OK
-INFO:     127.0.0.1:55920 - "DELETE /api/v1/claim_status/mcp HTTP/1.1" 200 OK
-ERROR:mcp.server.streamable_http:Error in standalone SSE writer
-Traceback (most recent call last):
-  File "/home/azureuser/Musaddique/AgentVerse_Claims_Solution/AgentVerse_Claims_Solution/venv/lib/python3.12/site-packages/mcp/server/streamable_http.py", line 765, in standalone_sse_writer
-    async for event_message in standalone_stream_reader:
-  File "/home/azureuser/Musaddique/AgentVerse_Claims_Solution/AgentVerse_Claims_Solution/venv/lib/python3.12/site-packages/anyio/abc/_streams.py", line 37, in __anext__
-    return await self.receive()
-           ^^^^^^^^^^^^^^^^^^^^
-  File "/home/azureuser/Musaddique/AgentVerse_Claims_Solution/AgentVerse_Claims_Solution/venv/lib/python3.12/site-packages/anyio/streams/memory.py", line 141, in receive
-    raise ClosedResourceError from None
-anyio.ClosedResourceError
-ERROR:mcp.server.streamable_http:Error in standalone SSE writer
-Traceback (most recent call last):
-  File "/home/azureuser/Musaddique/AgentVerse_Claims_Solution/AgentVerse_Claims_Solution/venv/lib/python3.12/site-packages/mcp/server/streamable_http.py", line 765, in standalone_sse_writer
-    async for event_message in standalone_stream_reader:
-  File "/home/azureuser/Musaddique/AgentVerse_Claims_Solution/AgentVerse_Claims_Solution/venv/lib/python3.12/site-packages/anyio/abc/_streams.py", line 37, in __anext__
-    return await self.receive()
-           ^^^^^^^^^^^^^^^^^^^^
-  File "/home/azureuser/Musaddique/AgentVerse_Claims_Solution/AgentVerse_Claims_Solution/venv/lib/python3.12/site-packages/anyio/streams/memory.py", line 141, in receive
-    raise ClosedResourceError from None
-anyio.ClosedResourceError
-INFO:     127.0.0.1:34612 - "POST /api/v1/voice_text_intake/mcp HTTP/1.1" 200 OK
-INFO:     127.0.0.1:34612 - "POST /api/v1/voice_text_intake/mcp HTTP/1.1" 202 Accepted
-INFO:     127.0.0.1:34630 - "POST /api/v1/voice_text_intake/mcp HTTP/1.1" 200 OK
-INFO:     127.0.0.1:34630 - "POST /api/v1/voice_text_intake/mcp HTTP/1.1" 200 OK
-INFO:     127.0.0.1:34630 - "DELETE /api/v1/voice_text_intake/mcp HTTP/1.1" 200 OK
-ERROR:mcp.server.streamable_http:Error in standalone SSE writer
-Traceback (most recent call last):
-  File "/home/azureuser/Musaddique/AgentVerse_Claims_Solution/AgentVerse_Claims_Solution/venv/lib/python3.12/site-packages/mcp/server/streamable_http.py", line 765, in standalone_sse_writer
-    async for event_message in standalone_stream_reader:
-  File "/home/azureuser/Musaddique/AgentVerse_Claims_Solution/AgentVerse_Claims_Solution/venv/lib/python3.12/site-packages/anyio/abc/_streams.py", line 37, in __anext__
-    return await self.receive()
-           ^^^^^^^^^^^^^^^^^^^^
-  File "/home/azureuser/Musaddique/AgentVerse_Claims_Solution/AgentVerse_Claims_Solution/venv/lib/python3.12/site-packages/anyio/streams/memory.py", line 141, in receive
-    raise ClosedResourceError from None
-anyio.ClosedResourceError
-INFO:     127.0.0.1:34646 - "POST /api/v1/voice_text_intake/mcp HTTP/1.1" 200 OK
-INFO:     127.0.0.1:34646 - "POST /api/v1/voice_text_intake/mcp HTTP/1.1" 202 Accepted
-INFO:     127.0.0.1:34666 - "POST /api/v1/voice_text_intake/mcp HTTP/1.1" 200 OK
-INFO:     127.0.0.1:34666 - "POST /api/v1/voice_text_intake/mcp HTTP/1.1" 200 OK
-INFO:     127.0.0.1:34666 - "DELETE /api/v1/voice_text_intake/mcp HTTP/1.1" 200 OK
-ERROR:mcp.server.streamable_http:Error in standalone SSE writer
-Traceback (most recent call last):
-  File "/home/azureuser/Musaddique/AgentVerse_Claims_Solution/AgentVerse_Claims_Solution/venv/lib/python3.12/site-packages/mcp/server/streamable_http.py", line 765, in standalone_sse_writer
-    async for event_message in standalone_stream_reader:
-  File "/home/azureuser/Musaddique/AgentVerse_Claims_Solution/AgentVerse_Claims_Solution/venv/lib/python3.12/site-packages/anyio/abc/_streams.py", line 37, in __anext__
-    return await self.receive()
-           ^^^^^^^^^^^^^^^^^^^^
-  File "/home/azureuser/Musaddique/AgentVerse_Claims_Solution/AgentVerse_Claims_Solution/venv/lib/python3.12/site-packages/anyio/streams/memory.py", line 141, in receive
-    raise ClosedResourceError from None
-anyio.ClosedResourceError
-INFO:     127.0.0.1:47368 - "POST /api/v1/voice_text_intake/mcp HTTP/1.1" 200 OK
-INFO:     127.0.0.1:47378 - "POST /api/v1/voice_text_intake/mcp HTTP/1.1" 200 OK
-INFO:     127.0.0.1:47384 - "POST /api/v1/voice_text_intake/mcp HTTP/1.1" 200 OK
-INFO:     127.0.0.1:47388 - "POST /api/v1/voice_text_intake/mcp HTTP/1.1" 200 OK
-INFO:     127.0.0.1:47368 - "POST /api/v1/voice_text_intake/mcp HTTP/1.1" 202 Accepted
-INFO:     127.0.0.1:47378 - "POST /api/v1/voice_text_intake/mcp HTTP/1.1" 202 Accepted
-INFO:     127.0.0.1:47384 - "POST /api/v1/voice_text_intake/mcp HTTP/1.1" 202 Accepted
-INFO:     127.0.0.1:47388 - "POST /api/v1/voice_text_intake/mcp HTTP/1.1" 202 Accepted
-ERROR:fastapi_mcp.server:Error calling get_fnol_submission
-Traceback (most recent call last):
-  File "/home/azureuser/Musaddique/AgentVerse_Claims_Solution/AgentVerse_Claims_Solution/venv/lib/python3.12/site-packages/fastapi_mcp/server.py", line 559, in _execute_api_tool
-    raise Exception(
-Exception: Error calling get_fnol_submission. Status code: 404. Response: {"detail":"FNOL 18691 not found"}
-INFO:     127.0.0.1:47454 - "POST /api/v1/voice_text_intake/mcp HTTP/1.1" 200 OK
-INFO:     127.0.0.1:47454 - "DELETE /api/v1/voice_text_intake/mcp HTTP/1.1" 200 OK
-ERROR:mcp.server.streamable_http:Error in standalone SSE writer
-Traceback (most recent call last):
-  File "/home/azureuser/Musaddique/AgentVerse_Claims_Solution/AgentVerse_Claims_Solution/venv/lib/python3.12/site-packages/mcp/server/streamable_http.py", line 765, in standalone_sse_writer
-    async for event_message in standalone_stream_reader:
-  File "/home/azureuser/Musaddique/AgentVerse_Claims_Solution/AgentVerse_Claims_Solution/venv/lib/python3.12/site-packages/anyio/abc/_streams.py", line 37, in __anext__
-    return await self.receive()
-           ^^^^^^^^^^^^^^^^^^^^
-  File "/home/azureuser/Musaddique/AgentVerse_Claims_Solution/AgentVerse_Claims_Solution/venv/lib/python3.12/site-packages/anyio/streams/memory.py", line 141, in receive
-    raise ClosedResourceError from None
-anyio.ClosedResourceError
-INFO:     127.0.0.1:47466 - "POST /api/v1/voice_text_intake/mcp HTTP/1.1" 200 OK
-INFO:     127.0.0.1:47466 - "POST /api/v1/voice_text_intake/mcp HTTP/1.1" 200 OK
-INFO:     127.0.0.1:47466 - "DELETE /api/v1/voice_text_intake/mcp HTTP/1.1" 200 OK
-ERROR:mcp.server.streamable_http:Error in standalone SSE writer
-Traceback (most recent call last):
-  File "/home/azureuser/Musaddique/AgentVerse_Claims_Solution/AgentVerse_Claims_Solution/venv/lib/python3.12/site-packages/mcp/server/streamable_http.py", line 765, in standalone_sse_writer
-    async for event_message in standalone_stream_reader:
-  File "/home/azureuser/Musaddique/AgentVerse_Claims_Solution/AgentVerse_Claims_Solution/venv/lib/python3.12/site-packages/anyio/abc/_streams.py", line 37, in __anext__
-    return await self.receive()
-           ^^^^^^^^^^^^^^^^^^^^
-  File "/home/azureuser/Musaddique/AgentVerse_Claims_Solution/AgentVerse_Claims_Solution/venv/lib/python3.12/site-packages/anyio/streams/memory.py", line 141, in receive
-    raise ClosedResourceError from None
-anyio.ClosedResourceError
-INFO:     127.0.0.1:47440 - "POST /api/v1/voice_text_intake/mcp HTTP/1.1" 200 OK
-INFO:     127.0.0.1:47440 - "POST /api/v1/voice_text_intake/mcp HTTP/1.1" 200 OK
-INFO:     127.0.0.1:47440 - "DELETE /api/v1/voice_text_intake/mcp HTTP/1.1" 200 OK
-ERROR:mcp.server.streamable_http:Error in standalone SSE writer
-Traceback (most recent call last):
-  File "/home/azureuser/Musaddique/AgentVerse_Claims_Solution/AgentVerse_Claims_Solution/venv/lib/python3.12/site-packages/mcp/server/streamable_http.py", line 765, in standalone_sse_writer
-    async for event_message in standalone_stream_reader:
-  File "/home/azureuser/Musaddique/AgentVerse_Claims_Solution/AgentVerse_Claims_Solution/venv/lib/python3.12/site-packages/anyio/abc/_streams.py", line 37, in __anext__
-    return await self.receive()
-           ^^^^^^^^^^^^^^^^^^^^
-  File "/home/azureuser/Musaddique/AgentVerse_Claims_Solution/AgentVerse_Claims_Solution/venv/lib/python3.12/site-packages/anyio/streams/memory.py", line 141, in receive
-    raise ClosedResourceError from None
-anyio.ClosedResourceError
-ERROR:fastapi_mcp.server:Error calling update_fnol_submission
-Traceback (most recent call last):
-  File "/home/azureuser/Musaddique/AgentVerse_Claims_Solution/AgentVerse_Claims_Solution/venv/lib/python3.12/site-packages/fastapi_mcp/server.py", line 559, in _execute_api_tool
-    raise Exception(
-Exception: Error calling update_fnol_submission. Status code: 404. Response: {"detail":"FNOL 18691 not found"}
-INFO:     127.0.0.1:47406 - "POST /api/v1/voice_text_intake/mcp HTTP/1.1" 200 OK
-INFO:     127.0.0.1:47406 - "DELETE /api/v1/voice_text_intake/mcp HTTP/1.1" 200 OK
-ERROR:mcp.server.streamable_http:Error in standalone SSE writer
-Traceback (most recent call last):
-  File "/home/azureuser/Musaddique/AgentVerse_Claims_Solution/AgentVerse_Claims_Solution/venv/lib/python3.12/site-packages/mcp/server/streamable_http.py", line 765, in standalone_sse_writer
-    async for event_message in standalone_stream_reader:
-  File "/home/azureuser/Musaddique/AgentVerse_Claims_Solution/AgentVerse_Claims_Solution/venv/lib/python3.12/site-packages/anyio/abc/_streams.py", line 37, in __anext__
-    return await self.receive()
-           ^^^^^^^^^^^^^^^^^^^^
-  File "/home/azureuser/Musaddique/AgentVerse_Claims_Solution/AgentVerse_Claims_Solution/venv/lib/python3.12/site-packages/anyio/streams/memory.py", line 141, in receive
-    raise ClosedResourceError from None
-anyio.ClosedResourceError
-INFO:     127.0.0.1:47472 - "POST /api/v1/voice_text_intake/mcp HTTP/1.1" 200 OK
-INFO:     127.0.0.1:47472 - "POST /api/v1/voice_text_intake/mcp HTTP/1.1" 202 Accepted
-ERROR:fastapi_mcp.server:Error calling get_fnol_submission
-Traceback (most recent call last):
-  File "/home/azureuser/Musaddique/AgentVerse_Claims_Solution/AgentVerse_Claims_Solution/venv/lib/python3.12/site-packages/fastapi_mcp/server.py", line 559, in _execute_api_tool
-    raise Exception(
-Exception: Error calling get_fnol_submission. Status code: 404. Response: {"detail":"FNOL 18691 not found"}
-INFO:     127.0.0.1:47478 - "POST /api/v1/voice_text_intake/mcp HTTP/1.1" 200 OK
-INFO:     127.0.0.1:47478 - "DELETE /api/v1/voice_text_intake/mcp HTTP/1.1" 200 OK
-ERROR:mcp.server.streamable_http:Error in standalone SSE writer
-Traceback (most recent call last):
-  File "/home/azureuser/Musaddique/AgentVerse_Claims_Solution/AgentVerse_Claims_Solution/venv/lib/python3.12/site-packages/mcp/server/streamable_http.py", line 765, in standalone_sse_writer
-    async for event_message in standalone_stream_reader:
-  File "/home/azureuser/Musaddique/AgentVerse_Claims_Solution/AgentVerse_Claims_Solution/venv/lib/python3.12/site-packages/anyio/abc/_streams.py", line 37, in __anext__
-    return await self.receive()
-           ^^^^^^^^^^^^^^^^^^^^
-  File "/home/azureuser/Musaddique/AgentVerse_Claims_Solution/AgentVerse_Claims_Solution/venv/lib/python3.12/site-packages/anyio/streams/memory.py", line 141, in receive
-    raise ClosedResourceError from None
-anyio.ClosedResourceError
+Apply the same fix here. Stop `main.py` (Ctrl+C), then edit this file on `sla-ft-t4`:
+
+```
+~/Musaddique/AgentVerse_Claims_Solution/AgentVerse_Claims_Solution/Jarvis_claims_agents_v3_copy_new/PolicyholderAgents/MCP/voice_text_intake_mcp/fnol_handler.py
+```
+
+Find:
+```python
+cur.execute(
+    "SELECT id FROM fnol_submissions WHERE policy_number = %s AND status = 'draft'",
+    (policy_number,),
+)
+```
+
+Replace with:
+```python
+cur.execute(
+    "SELECT id FROM fnol_submissions WHERE policy_number = %s AND status = 'draft' "
+    "AND created_at < NOW() - INTERVAL '5 minutes'",
+    (policy_number,),
+)
+```
+
+And update the docstring above it the same way as before (optional, but keep it consistent):
+```python
+def cleanup_draft_fnols_for_policy(policy_number: str, conn=None) -> int:
+    """
+    Delete stale draft fnol_submissions for *policy_number* and their child rows.
+    Called automatically before creating a new FNOL so reruns and error cases
+    don't accumulate orphaned draft data.
+
+    Only targets drafts older than 5 minutes — a draft created moments ago by
+    an overlapping/duplicate create_fnol_submission call in the SAME
+    conversation (e.g. a retried LLM tool call) must never be deleted out
+    from under that same conversation before it gets used.
+
+    Returns the number of draft submissions removed.
+    """
+```
+
+Then restart:
+```bash
+cd ~/Musaddique/AgentVerse_Claims_Solution/AgentVerse_Claims_Solution/Jarvis_claims_agents_v3_copy_new/PolicyholderAgents/MCP
+python3 main.py
+```
+
+Once it's back up, retry the burglary chat on policy `73-400676` from scratch (the current FNOL draft is already wiped, so start a fresh chat) and we'll continue Test 4 from there.
