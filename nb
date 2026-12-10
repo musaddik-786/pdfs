@@ -1,23 +1,17 @@
-azureuser@DeployAgentVerseSolution:~$ cd Ramakrishna/
-azureuser@DeployAgentVerseSolution:~/Ramakrishna$ ls
-AI_Foundry_UW               AgentVerse_Claims_Solution.zip                  Agent_Verse_Rohan_historical_ticket_enrichment.zip  Life_Insurance_UW                db_backups                osticket1new
-AI_Foundry_UW.zip           Agent_Verse_3_december_demo                     CloudAgent                                          Life_Insurance_UW.zip            gw-support-v4-deployment  osticket_azure.zip
-AI_Foundry_UW_ACORD         Agent_Verse_3_december_demo.zip                 DOCKER_COMPOSE_DEPLOYMENT_GUIDE.md                  Python_3.11.2_binary             gw-support-v5-deployment  web.config
-AI_Foundry_UW_ACORD.zip     Agent_Verse_GW_Final_changes.zip                HnIClaim.pem                                        VM_Mandatory_security_packages   osticket-2026-12-01.sql
-AgentVerse_Claims_Solution  Agent_Verse_Rohan_historical_ticket_enrichment  Jarvis_claims_agents_v3_copy_new.zip                claims-solution-integration.zip  osticket.zip
-azureuser@DeployAgentVerseSolution:~/Ramakrishna$ docker ps -a
-permission denied while trying to connect to the docker API at unix:///var/run/docker.sock
-azureuser@DeployAgentVerseSolution:~/Ramakrishna$ cd AgentVerse_Claims_Solution/
-azureuser@DeployAgentVerseSolution:~/Ramakrishna/AgentVerse_Claims_Solution$ find / -maxdepth 6 -iname "docker-compose.yml" 2>/dev/null
-/home/azureuser/Ramakrishna/gw-support-v5-deployment/docker-compose.yml
-/home/azureuser/Ramakrishna/AI_Foundry_UW/docker-compose.yml
-/home/azureuser/Ramakrishna/AgentVerse_Claims_Solution/claims-solution-integration/docker-compose.yml
-/home/azureuser/Ramakrishna/AgentVerse_Claims_Solution/docker-compose.yml
-/home/azureuser/Ramakrishna/AI_Foundry_UW_ACORD/docker-compose.yml
-/home/azureuser/Ramakrishna/Life_Insurance_UW/docker-compose.yml
-/home/azureuser/Ramakrishna/gw-support-v4-deployment/docker-compose.yml
-azureuser@DeployAgentVerseSolution:~/Ramakrishna/AgentVerse_Claims_Solution$ docker compose logs --tail=200 -f policyholder-mcp
-permission denied while trying to connect to the docker API at unix:///var/run/docker.sock
-azureuser@DeployAgentVerseSolution:~/Ramakrishna/AgentVerse_Claims_Solution$ docker compose ps
-permission denied while trying to connect to the docker API at unix:///var/run/docker.sock
-azureuser@DeployAgentVerseSolution:~/Ramakrishna/AgentVerse_Claims_Solution$ 
+Standard permission issue — your user (`azureuser`) isn't in the `docker` group on this VM. Two options:
+
+**Quick fix (works immediately, no logout needed):**
+```bash
+sudo docker ps -a
+```
+```bash
+sudo docker compose -f /home/azureuser/Ramakrishna/AgentVerse_Claims_Solution/docker-compose.yml logs --tail=200 -f policyholder-mcp
+```
+
+**Permanent fix (so you don't need `sudo` every time going forward):**
+```bash
+sudo usermod -aG docker $USER
+```
+Then you need to fully log out and back in (or run `newgrp docker` in the current shell to pick it up without a full re-login) for the group membership to take effect.
+
+Run the `sudo docker ps -a` first — paste that output so we can see which containers exist and their state before digging into logs.
