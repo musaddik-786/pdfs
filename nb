@@ -1,3 +1,231 @@
-sudo docker ps -a
-
-sudo docker compose -f /home/azureuser/Ramakrishna/AgentVerse_Claims_Solution/docker-compose.yml logs --tail=200 -f policyholder-mcp
+azureuser@DeployAgentVerseSolution:~/Ramakrishna/AgentVerse_Claims_Solution$ sudo docker ps -a
+CONTAINER ID   IMAGE                                              COMMAND                  CREATED          STATUS                      PORTS                                         NAMES
+17b884719779   agentverse_claims_solution-policyholder-mcp        "python MCP/main.py"     21 minutes ago   Up 21 minutes               7720/tcp                                      agentverse_claims_solution-policyholder-mcp-1
+82b720c37ca7   ai_foundry_uw-mcp                                  "python3 test_main.py"   2 hours ago      Up 2 hours                  5004/tcp                                      ai_foundry_uw-mcp-1
+2b6c290b69d7   gw-support-v5-app                                  "uvicorn app.main:ap…"   20 hours ago     Up 4 hours (healthy)        0.0.0.0:8003->8000/tcp, [::]:8003->8000/tcp   gw-support-v5-app-1
+4ba838a0c13c   d9795a59db79                                       "docker-php-entrypoi…"   21 hours ago     Up 4 hours (healthy)        0.0.0.0:8087->80/tcp, [::]:8087->80/tcp       gw-support-v5-osticket-1
+d3505afb5aff   mariadb:10.11                                      "docker-entrypoint.s…"   21 hours ago     Up 4 hours (healthy)        3306/tcp                                      gw-support-v5-db-1
+bdc2766d8fd7   ai_foundry_uw-ui                                   "docker-entrypoint.s…"   2 days ago       Up 4 hours (healthy)        0.0.0.0:4097->4097/tcp, [::]:4097->4097/tcp   ai_foundry_uw-ui-1
+267de38cdb93   gw-support-v4-app                                  "uvicorn app.main:ap…"   7 days ago       Exited (137) 22 hours ago                                                 gw-support-v4-app-1
+0a61e078d97f   gw-support-v4-osticket                             "docker-php-entrypoi…"   7 days ago       Exited (0) 22 hours ago                                                   gw-support-v4-osticket-1
+4bf347de00db   mariadb:10.11                                      "docker-entrypoint.s…"   7 days ago       Exited (0) 22 hours ago                                                   gw-support-v4-db-1
+98ab9f7cf8e7   gw-support-v3-app                                  "uvicorn app.main:ap…"   7 days ago       Exited (0) 7 days ago                                                     gw-support-v3-app-1
+d0c7fd75d2b7   gw-support-v2-app                                  "uvicorn app.main:ap…"   7 days ago       Exited (0) 7 days ago                                                     gw-support-v2-app-1
+6e0a7000fe73   fb1591d3d713                                       "docker-php-entrypoi…"   8 days ago       Exited (0) 7 days ago                                                     gw-support-v2-osticket-1
+efb895e54409   mariadb:10.11                                      "docker-entrypoint.s…"   8 days ago       Exited (0) 7 days ago                                                     gw-support-v2-db-1
+ac76d6d798ee   ai_foundry_uw-agent                                "python3 server.py"      2 weeks ago      Up 4 hours                  5028/tcp                                      ai_foundry_uw-agent-1
+9576edfc8295   agentverse_claims_solution-frontend                "docker-entrypoint.s…"   4 weeks ago      Up 4 hours                  0.0.0.0:5000->5000/tcp, [::]:5000->5000/tcp   agentverse_claims_solution-frontend-1
+271ccab67179   agentverse_claims_solution-siu-orchestrator        "python SIUOrchestra…"   4 weeks ago      Up 4 hours                  9020/tcp                                      agentverse_claims_solution-siu-orchestrator-1
+422d6b93db63   agentverse_claims_solution-fnol-orchestrator       "python FNOLOrchestr…"   4 weeks ago      Up 4 hours                  7730/tcp                                      agentverse_claims_solution-fnol-orchestrator-1
+5608a5373617   agentverse_claims_solution-vendor-matching-agent   "python VendorMatchi…"   4 weeks ago      Up 4 hours                  9102/tcp                                      agentverse_claims_solution-vendor-matching-agent-1
+c58e26cf966d   agentverse_claims_solution-vendor-orchestrator     "python VendorManage…"   4 weeks ago      Up 4 hours                  9120/tcp                                      agentverse_claims_solution-vendor-orchestrator-1
+3f7042ae2860   agentverse_claims_solution-adjuster-orchestrator   "python AdjusterOrch…"   4 weeks ago      Up 4 hours                  8920/tcp                                      agentverse_claims_solution-adjuster-orchestrator-1
+8d32be13c787   agentverse_claims_solution-vendor-mcp              "python MCP/main.py"     4 weeks ago      Up 4 hours                  9100/tcp                                      agentverse_claims_solution-vendor-mcp-1
+1ad85fc3cb15   agentverse_claims_solution-siu-mcp                 "python MCP/main.py"     4 weeks ago      Up 4 hours                  9000/tcp                                      agentverse_claims_solution-siu-mcp-1
+58d3c18f2e64   agentverse_claims_solution-adjuster-mcp            "python MCP/main.py"     4 weeks ago      Up 4 hours                  5800/tcp                                      agentverse_claims_solution-adjuster-mcp-1
+15c480293831   life_insurance_uw-orchestrator                     "uvicorn Orchestrato…"   4 weeks ago      Up 4 hours (healthy)        5300/tcp                                      life_insurance_uw-orchestrator-1
+8433d42a91fc   life_insurance_uw-frontend                         "docker-entrypoint.s…"   4 weeks ago      Up 4 hours                  0.0.0.0:3000->3000/tcp, [::]:3000->3000/tcp   life_insurance_uw-frontend-1
+15ca62dcd187   life_insurance_uw-system-agents                    "uvicorn SystemAgent…"   4 weeks ago      Up 4 hours (healthy)        5100/tcp                                      life_insurance_uw-system-agents-1
+18ed427f3a5f   life_insurance_uw-process-agents                   "uvicorn ProcessAgen…"   4 weeks ago      Up 4 hours (healthy)        5200/tcp                                      life_insurance_uw-process-agents-1
+f4acec1db508   hello-world                                        "/hello"                 4 weeks ago      Exited (0) 4 weeks ago                                                    crazy_shirley
+azureuser@DeployAgentVerseSolution:~/Ramakrishna/AgentVerse_Claims_Solution$ sudo docker compose -f /home/azureuser/Ramakrishna/AgentVerse_Claims_Solution/docker-compose.yml logs --tail=200 -f policyholder-mcp
+policyholder-mcp-1  | Traceback (most recent call last):
+policyholder-mcp-1  |   File "/usr/local/lib/python3.11/site-packages/mcp/server/streamable_http.py", line 765, in standalone_sse_writer
+policyholder-mcp-1  |     async for event_message in standalone_stream_reader:
+policyholder-mcp-1  |   File "/usr/local/lib/python3.11/site-packages/anyio/abc/_streams.py", line 37, in __anext__
+policyholder-mcp-1  |     return await self.receive()
+policyholder-mcp-1  |            ^^^^^^^^^^^^^^^^^^^^
+policyholder-mcp-1  |   File "/usr/local/lib/python3.11/site-packages/anyio/streams/memory.py", line 141, in receive
+policyholder-mcp-1  |     raise ClosedResourceError from None
+policyholder-mcp-1  | anyio.ClosedResourceError
+policyholder-mcp-1  | ERROR:mcp.server.streamable_http:Error in standalone SSE writer
+policyholder-mcp-1  | Traceback (most recent call last):
+policyholder-mcp-1  |   File "/usr/local/lib/python3.11/site-packages/mcp/server/streamable_http.py", line 765, in standalone_sse_writer
+policyholder-mcp-1  |     async for event_message in standalone_stream_reader:
+policyholder-mcp-1  |   File "/usr/local/lib/python3.11/site-packages/anyio/abc/_streams.py", line 37, in __anext__
+policyholder-mcp-1  |     return await self.receive()
+policyholder-mcp-1  |            ^^^^^^^^^^^^^^^^^^^^
+policyholder-mcp-1  |   File "/usr/local/lib/python3.11/site-packages/anyio/streams/memory.py", line 141, in receive
+policyholder-mcp-1  |     raise ClosedResourceError from None
+policyholder-mcp-1  | anyio.ClosedResourceError
+policyholder-mcp-1  | INFO:     172.20.0.11:56308 - "DELETE /api/v1/claim_status/mcp HTTP/1.1" 200 OK
+policyholder-mcp-1  | INFO:     172.20.0.11:56318 - "DELETE /api/v1/document_submission/mcp HTTP/1.1" 200 OK
+policyholder-mcp-1  | INFO:     172.20.0.11:56174 - "GET /api/v1/policy_coverage/mcp HTTP/1.1" 200 OK
+policyholder-mcp-1  | ERROR:mcp.server.streamable_http:Error in standalone SSE writer
+policyholder-mcp-1  | Traceback (most recent call last):
+policyholder-mcp-1  |   File "/usr/local/lib/python3.11/site-packages/mcp/server/streamable_http.py", line 765, in standalone_sse_writer
+policyholder-mcp-1  |     async for event_message in standalone_stream_reader:
+policyholder-mcp-1  |   File "/usr/local/lib/python3.11/site-packages/anyio/abc/_streams.py", line 37, in __anext__
+policyholder-mcp-1  |     return await self.receive()
+policyholder-mcp-1  |            ^^^^^^^^^^^^^^^^^^^^
+policyholder-mcp-1  |   File "/usr/local/lib/python3.11/site-packages/anyio/streams/memory.py", line 141, in receive
+policyholder-mcp-1  |     raise ClosedResourceError from None
+policyholder-mcp-1  | anyio.ClosedResourceError
+policyholder-mcp-1  | ERROR:mcp.server.streamable_http:Error in standalone SSE writer
+policyholder-mcp-1  | Traceback (most recent call last):
+policyholder-mcp-1  |   File "/usr/local/lib/python3.11/site-packages/mcp/server/streamable_http.py", line 765, in standalone_sse_writer
+policyholder-mcp-1  |     async for event_message in standalone_stream_reader:
+policyholder-mcp-1  |   File "/usr/local/lib/python3.11/site-packages/anyio/abc/_streams.py", line 37, in __anext__
+policyholder-mcp-1  |     return await self.receive()
+policyholder-mcp-1  |            ^^^^^^^^^^^^^^^^^^^^
+policyholder-mcp-1  |   File "/usr/local/lib/python3.11/site-packages/anyio/streams/memory.py", line 141, in receive
+policyholder-mcp-1  |     raise ClosedResourceError from None
+policyholder-mcp-1  | anyio.ClosedResourceError
+policyholder-mcp-1  | INFO:     172.20.0.11:56180 - "GET /api/v1/duplicate_check/mcp HTTP/1.1" 200 OK
+policyholder-mcp-1  | INFO:     172.20.0.11:56330 - "DELETE /api/v1/voice_text_intake/mcp HTTP/1.1" 200 OK
+policyholder-mcp-1  | INFO:     172.20.0.11:56334 - "DELETE /api/v1/feedback/mcp HTTP/1.1" 200 OK
+policyholder-mcp-1  | INFO:     172.20.0.11:56344 - "DELETE /api/v1/segmentation/mcp HTTP/1.1" 200 OK
+policyholder-mcp-1  | ERROR:mcp.server.streamable_http:Error in standalone SSE writer
+policyholder-mcp-1  | Traceback (most recent call last):
+policyholder-mcp-1  |   File "/usr/local/lib/python3.11/site-packages/mcp/server/streamable_http.py", line 765, in standalone_sse_writer
+policyholder-mcp-1  |     async for event_message in standalone_stream_reader:
+policyholder-mcp-1  |   File "/usr/local/lib/python3.11/site-packages/anyio/abc/_streams.py", line 37, in __anext__
+policyholder-mcp-1  |     return await self.receive()
+policyholder-mcp-1  |            ^^^^^^^^^^^^^^^^^^^^
+policyholder-mcp-1  |   File "/usr/local/lib/python3.11/site-packages/anyio/streams/memory.py", line 141, in receive
+policyholder-mcp-1  |     raise ClosedResourceError from None
+policyholder-mcp-1  | anyio.ClosedResourceError
+policyholder-mcp-1  | ERROR:mcp.server.streamable_http:Error in standalone SSE writer
+policyholder-mcp-1  | Traceback (most recent call last):
+policyholder-mcp-1  |   File "/usr/local/lib/python3.11/site-packages/mcp/server/streamable_http.py", line 765, in standalone_sse_writer
+policyholder-mcp-1  |     async for event_message in standalone_stream_reader:
+policyholder-mcp-1  |   File "/usr/local/lib/python3.11/site-packages/anyio/abc/_streams.py", line 37, in __anext__
+policyholder-mcp-1  |     return await self.receive()
+policyholder-mcp-1  |            ^^^^^^^^^^^^^^^^^^^^
+policyholder-mcp-1  |   File "/usr/local/lib/python3.11/site-packages/anyio/streams/memory.py", line 141, in receive
+policyholder-mcp-1  |     raise ClosedResourceError from None
+policyholder-mcp-1  | anyio.ClosedResourceError
+policyholder-mcp-1  | ERROR:mcp.server.streamable_http:Error in standalone SSE writer
+policyholder-mcp-1  | Traceback (most recent call last):
+policyholder-mcp-1  |   File "/usr/local/lib/python3.11/site-packages/mcp/server/streamable_http.py", line 765, in standalone_sse_writer
+policyholder-mcp-1  |     async for event_message in standalone_stream_reader:
+policyholder-mcp-1  |   File "/usr/local/lib/python3.11/site-packages/anyio/abc/_streams.py", line 37, in __anext__
+policyholder-mcp-1  |     return await self.receive()
+policyholder-mcp-1  |            ^^^^^^^^^^^^^^^^^^^^
+policyholder-mcp-1  |   File "/usr/local/lib/python3.11/site-packages/anyio/streams/memory.py", line 141, in receive
+policyholder-mcp-1  |     raise ClosedResourceError from None
+policyholder-mcp-1  | anyio.ClosedResourceError
+policyholder-mcp-1  | INFO:     172.20.0.11:56194 - "GET /api/v1/claim_readiness/mcp HTTP/1.1" 200 OK
+policyholder-mcp-1  | INFO:     172.20.0.11:56198 - "GET /api/v1/communication/mcp HTTP/1.1" 200 OK
+policyholder-mcp-1  | INFO:     172.20.0.11:56354 - "POST /api/v1/policy_coverage/mcp HTTP/1.1" 200 OK
+policyholder-mcp-1  | INFO:     172.20.0.11:56354 - "POST /api/v1/policy_coverage/mcp HTTP/1.1" 202 Accepted
+policyholder-mcp-1  | INFO:     172.20.0.11:56370 - "POST /api/v1/policy_coverage/mcp HTTP/1.1" 200 OK
+policyholder-mcp-1  | INFO:     172.20.0.11:56370 - "POST /api/v1/policy_coverage/mcp HTTP/1.1" 200 OK
+policyholder-mcp-1  | INFO:     172.20.0.11:56370 - "DELETE /api/v1/policy_coverage/mcp HTTP/1.1" 200 OK
+policyholder-mcp-1  | ERROR:mcp.server.streamable_http:Error in standalone SSE writer
+policyholder-mcp-1  | Traceback (most recent call last):
+policyholder-mcp-1  |   File "/usr/local/lib/python3.11/site-packages/mcp/server/streamable_http.py", line 765, in standalone_sse_writer
+policyholder-mcp-1  |     async for event_message in standalone_stream_reader:
+policyholder-mcp-1  |   File "/usr/local/lib/python3.11/site-packages/anyio/abc/_streams.py", line 37, in __anext__
+policyholder-mcp-1  |     return await self.receive()
+policyholder-mcp-1  |            ^^^^^^^^^^^^^^^^^^^^
+policyholder-mcp-1  |   File "/usr/local/lib/python3.11/site-packages/anyio/streams/memory.py", line 141, in receive
+policyholder-mcp-1  |     raise ClosedResourceError from None
+policyholder-mcp-1  | anyio.ClosedResourceError
+policyholder-mcp-1  | INFO:     172.20.0.11:57260 - "POST /api/v1/policy_coverage/mcp HTTP/1.1" 200 OK
+policyholder-mcp-1  | INFO:     172.20.0.11:57260 - "POST /api/v1/policy_coverage/mcp HTTP/1.1" 202 Accepted
+policyholder-mcp-1  | INFO:     172.20.0.11:57278 - "POST /api/v1/policy_coverage/mcp HTTP/1.1" 200 OK
+policyholder-mcp-1  | INFO:     172.20.0.11:57278 - "POST /api/v1/policy_coverage/mcp HTTP/1.1" 200 OK
+policyholder-mcp-1  | INFO:     172.20.0.11:57278 - "DELETE /api/v1/policy_coverage/mcp HTTP/1.1" 200 OK
+policyholder-mcp-1  | ERROR:mcp.server.streamable_http:Error in standalone SSE writer
+policyholder-mcp-1  | Traceback (most recent call last):
+policyholder-mcp-1  |   File "/usr/local/lib/python3.11/site-packages/mcp/server/streamable_http.py", line 765, in standalone_sse_writer
+policyholder-mcp-1  |     async for event_message in standalone_stream_reader:
+policyholder-mcp-1  |   File "/usr/local/lib/python3.11/site-packages/anyio/abc/_streams.py", line 37, in __anext__
+policyholder-mcp-1  |     return await self.receive()
+policyholder-mcp-1  |            ^^^^^^^^^^^^^^^^^^^^
+policyholder-mcp-1  |   File "/usr/local/lib/python3.11/site-packages/anyio/streams/memory.py", line 141, in receive
+policyholder-mcp-1  |     raise ClosedResourceError from None
+policyholder-mcp-1  | anyio.ClosedResourceError
+policyholder-mcp-1  | INFO:     172.20.0.11:57294 - "POST /api/v1/policy_coverage/mcp HTTP/1.1" 200 OK
+policyholder-mcp-1  | INFO:     172.20.0.11:57294 - "POST /api/v1/policy_coverage/mcp HTTP/1.1" 202 Accepted
+policyholder-mcp-1  | INFO:     172.20.0.11:57320 - "POST /api/v1/policy_coverage/mcp HTTP/1.1" 200 OK
+policyholder-mcp-1  | INFO:     172.20.0.11:57320 - "POST /api/v1/policy_coverage/mcp HTTP/1.1" 200 OK
+policyholder-mcp-1  | INFO:     172.20.0.11:57320 - "DELETE /api/v1/policy_coverage/mcp HTTP/1.1" 200 OK
+policyholder-mcp-1  | ERROR:mcp.server.streamable_http:Error in standalone SSE writer
+policyholder-mcp-1  | Traceback (most recent call last):
+policyholder-mcp-1  |   File "/usr/local/lib/python3.11/site-packages/mcp/server/streamable_http.py", line 765, in standalone_sse_writer
+policyholder-mcp-1  |     async for event_message in standalone_stream_reader:
+policyholder-mcp-1  |   File "/usr/local/lib/python3.11/site-packages/anyio/abc/_streams.py", line 37, in __anext__
+policyholder-mcp-1  |     return await self.receive()
+policyholder-mcp-1  |            ^^^^^^^^^^^^^^^^^^^^
+policyholder-mcp-1  |   File "/usr/local/lib/python3.11/site-packages/anyio/streams/memory.py", line 141, in receive
+policyholder-mcp-1  |     raise ClosedResourceError from None
+policyholder-mcp-1  | anyio.ClosedResourceError
+policyholder-mcp-1  | INFO:     172.20.0.11:50986 - "POST /api/v1/policy_coverage/mcp HTTP/1.1" 200 OK
+policyholder-mcp-1  | INFO:     172.20.0.11:50986 - "POST /api/v1/policy_coverage/mcp HTTP/1.1" 202 Accepted
+policyholder-mcp-1  | INFO:     172.20.0.11:51002 - "POST /api/v1/policy_coverage/mcp HTTP/1.1" 200 OK
+policyholder-mcp-1  | INFO:     172.20.0.11:51002 - "POST /api/v1/policy_coverage/mcp HTTP/1.1" 200 OK
+policyholder-mcp-1  | INFO:     172.20.0.11:51002 - "DELETE /api/v1/policy_coverage/mcp HTTP/1.1" 200 OK
+policyholder-mcp-1  | ERROR:mcp.server.streamable_http:Error in standalone SSE writer
+policyholder-mcp-1  | Traceback (most recent call last):
+policyholder-mcp-1  |   File "/usr/local/lib/python3.11/site-packages/mcp/server/streamable_http.py", line 765, in standalone_sse_writer
+policyholder-mcp-1  |     async for event_message in standalone_stream_reader:
+policyholder-mcp-1  |   File "/usr/local/lib/python3.11/site-packages/anyio/abc/_streams.py", line 37, in __anext__
+policyholder-mcp-1  |     return await self.receive()
+policyholder-mcp-1  |            ^^^^^^^^^^^^^^^^^^^^
+policyholder-mcp-1  |   File "/usr/local/lib/python3.11/site-packages/anyio/streams/memory.py", line 141, in receive
+policyholder-mcp-1  |     raise ClosedResourceError from None
+policyholder-mcp-1  | anyio.ClosedResourceError
+policyholder-mcp-1  | INFO:     172.20.0.10:49594 - "POST /api/v1/feedback/api/feedback/write HTTP/1.1" 200 OK
+policyholder-mcp-1  | INFO:     172.20.0.11:45516 - "POST /api/v1/claim_readiness/mcp HTTP/1.1" 200 OK
+policyholder-mcp-1  | INFO:     172.20.0.11:45516 - "POST /api/v1/claim_readiness/mcp HTTP/1.1" 202 Accepted
+policyholder-mcp-1  | INFO:     172.20.0.10:59352 - "POST /api/v1/communication/api/communication/log_inbound/000-00-000349 HTTP/1.1" 200 OK
+policyholder-mcp-1  | INFO:     172.20.0.11:45532 - "POST /api/v1/claim_readiness/mcp HTTP/1.1" 200 OK
+policyholder-mcp-1  | INFO:     172.20.0.11:45532 - "POST /api/v1/claim_readiness/mcp HTTP/1.1" 200 OK
+policyholder-mcp-1  | INFO:     172.20.0.11:45532 - "DELETE /api/v1/claim_readiness/mcp HTTP/1.1" 200 OK
+policyholder-mcp-1  | ERROR:mcp.server.streamable_http:Error in standalone SSE writer
+policyholder-mcp-1  | Traceback (most recent call last):
+policyholder-mcp-1  |   File "/usr/local/lib/python3.11/site-packages/mcp/server/streamable_http.py", line 765, in standalone_sse_writer
+policyholder-mcp-1  |     async for event_message in standalone_stream_reader:
+policyholder-mcp-1  |   File "/usr/local/lib/python3.11/site-packages/anyio/abc/_streams.py", line 37, in __anext__
+policyholder-mcp-1  |     return await self.receive()
+policyholder-mcp-1  |            ^^^^^^^^^^^^^^^^^^^^
+policyholder-mcp-1  |   File "/usr/local/lib/python3.11/site-packages/anyio/streams/memory.py", line 141, in receive
+policyholder-mcp-1  |     raise ClosedResourceError from None
+policyholder-mcp-1  | anyio.ClosedResourceError
+policyholder-mcp-1  | INFO:     172.20.0.11:60626 - "POST /api/v1/segmentation/mcp HTTP/1.1" 200 OK
+policyholder-mcp-1  | INFO:     172.20.0.11:60630 - "POST /api/v1/segmentation/mcp HTTP/1.1" 200 OK
+policyholder-mcp-1  | INFO:     172.20.0.11:60626 - "POST /api/v1/segmentation/mcp HTTP/1.1" 202 Accepted
+policyholder-mcp-1  | INFO:     172.20.0.11:60630 - "POST /api/v1/segmentation/mcp HTTP/1.1" 202 Accepted
+policyholder-mcp-1  | INFO:     172.20.0.11:60658 - "POST /api/v1/segmentation/mcp HTTP/1.1" 200 OK
+policyholder-mcp-1  | INFO:     172.20.0.11:60658 - "POST /api/v1/segmentation/mcp HTTP/1.1" 200 OK
+policyholder-mcp-1  | INFO:     172.20.0.11:60658 - "DELETE /api/v1/segmentation/mcp HTTP/1.1" 200 OK
+policyholder-mcp-1  | ERROR:mcp.server.streamable_http:Error in standalone SSE writer
+policyholder-mcp-1  | Traceback (most recent call last):
+policyholder-mcp-1  |   File "/usr/local/lib/python3.11/site-packages/mcp/server/streamable_http.py", line 765, in standalone_sse_writer
+policyholder-mcp-1  |     async for event_message in standalone_stream_reader:
+policyholder-mcp-1  |   File "/usr/local/lib/python3.11/site-packages/anyio/abc/_streams.py", line 37, in __anext__
+policyholder-mcp-1  |     return await self.receive()
+policyholder-mcp-1  |            ^^^^^^^^^^^^^^^^^^^^
+policyholder-mcp-1  |   File "/usr/local/lib/python3.11/site-packages/anyio/streams/memory.py", line 141, in receive
+policyholder-mcp-1  |     raise ClosedResourceError from None
+policyholder-mcp-1  | anyio.ClosedResourceError
+policyholder-mcp-1  | INFO:     172.20.0.11:60652 - "POST /api/v1/segmentation/mcp HTTP/1.1" 200 OK
+policyholder-mcp-1  | INFO:     172.20.0.11:60652 - "POST /api/v1/segmentation/mcp HTTP/1.1" 200 OK
+policyholder-mcp-1  | INFO:     172.20.0.11:60652 - "DELETE /api/v1/segmentation/mcp HTTP/1.1" 200 OK
+policyholder-mcp-1  | ERROR:mcp.server.streamable_http:Error in standalone SSE writer
+policyholder-mcp-1  | Traceback (most recent call last):
+policyholder-mcp-1  |   File "/usr/local/lib/python3.11/site-packages/mcp/server/streamable_http.py", line 765, in standalone_sse_writer
+policyholder-mcp-1  |     async for event_message in standalone_stream_reader:
+policyholder-mcp-1  |   File "/usr/local/lib/python3.11/site-packages/anyio/abc/_streams.py", line 37, in __anext__
+policyholder-mcp-1  |     return await self.receive()
+policyholder-mcp-1  |            ^^^^^^^^^^^^^^^^^^^^
+policyholder-mcp-1  |   File "/usr/local/lib/python3.11/site-packages/anyio/streams/memory.py", line 141, in receive
+policyholder-mcp-1  |     raise ClosedResourceError from None
+policyholder-mcp-1  | anyio.ClosedResourceError
+policyholder-mcp-1  | INFO:     172.20.0.11:39784 - "POST /api/v1/claim_status/mcp HTTP/1.1" 200 OK
+policyholder-mcp-1  | INFO:     172.20.0.11:39784 - "POST /api/v1/claim_status/mcp HTTP/1.1" 202 Accepted
+policyholder-mcp-1  | INFO:     172.20.0.11:39802 - "POST /api/v1/claim_status/mcp HTTP/1.1" 200 OK
+policyholder-mcp-1  | INFO:     172.20.0.11:39802 - "POST /api/v1/claim_status/mcp HTTP/1.1" 200 OK
+policyholder-mcp-1  | INFO:     172.20.0.11:39802 - "DELETE /api/v1/claim_status/mcp HTTP/1.1" 200 OK
+policyholder-mcp-1  | ERROR:mcp.server.streamable_http:Error in standalone SSE writer
+policyholder-mcp-1  | Traceback (most recent call last):
+policyholder-mcp-1  |   File "/usr/local/lib/python3.11/site-packages/mcp/server/streamable_http.py", line 765, in standalone_sse_writer
+policyholder-mcp-1  |     async for event_message in standalone_stream_reader:
+policyholder-mcp-1  |   File "/usr/local/lib/python3.11/site-packages/anyio/abc/_streams.py", line 37, in __anext__
+policyholder-mcp-1  |     return await self.receive()
+policyholder-mcp-1  |            ^^^^^^^^^^^^^^^^^^^^
+policyholder-mcp-1  |   File "/usr/local/lib/python3.11/site-packages/anyio/streams/memory.py", line 141, in receive
+policyholder-mcp-1  |     raise ClosedResourceError from None
+policyholder-mcp-1  | anyio.ClosedResourceError
