@@ -1,32 +1,23 @@
-Got it, that resolves it — no bug then, just your own edit. **Test 5 (Explosion) is now fully PASSED.**
-
-You mean Test 6 next (Earthquake) — here it is:
-
-## Test 6 — Earthquake
-
-**1. Paste into the FNOL chat** (policy `73-400676`):
-> "An earthquake hit this morning around 5 AM while I was asleep at home. It cracked the foundation and damaged the bathroom tiles. It happened without warning and I'm still quite rattled."
-
-Review the confirm screen, then click **Confirm & Submit FNOL**.
-
-**2. Screenshot this SQL result:**
-```sql
-SELECT fnol_number, loss_type, loss_type_source, date_of_loss, time_of_loss,
-       area_affected, area_affected_rooms, area_affected_rooms_source,
-       occupancy_at_loss, sudden_vs_gradual, severity, overall_confidence
-FROM fnol_submissions
-ORDER BY created_at DESC LIMIT 1;
-```
-Expected: `loss_type=Earthquake`, `area_affected_rooms=bathroom`, `time_of_loss=05:00`, `occupancy_at_loss=occupied/Yes`.
-
-**3. Screenshot this SQL result:**
-```sql
-SELECT claim_number, gw_claim_id, loss_type, short_description, policy_number
-FROM claims
-ORDER BY filed_at DESC LIMIT 1;
-```
-Expected: `gw_claim_id` non-null.
-
-**4. Open the claim in ClaimCenter** and screenshot Loss Details — expect Loss Cause = **Earthquake**, Dwelling Incident with room damage = **bathroom**.
-
-Send the screenshots and I'll check them against this.
+- cause_of_loss   : The specific mechanism or detail of how the loss happened
+                     (e.g. "burst pipe", "electrical fault", "fallen tree",
+                     "foundation cracked and bathroom tiles damaged"). Extract
+                     the actual descriptive detail from the text — never just
+                     restate loss_type verbatim (e.g. for an earthquake, do not
+                     return "earthquake" as the cause; describe what it did,
+                     such as "cracked the foundation"). Only fall back to
+                     repeating loss_type if the message truly gives no further
+                     detail beyond naming the loss type itself.
+- date_of_loss    : Date when loss occurred (ISO format YYYY-MM-DD if determinable) — resolve relative to [TODAY:], never guessed
+- time_of_loss    : Time of loss (HH:MM 24h if determinable)
+- area_affected   : Room or area affected (e.g. "kitchen", "roof", "living room")
+- area_affected_rooms : Comma-separated room codes from "kitchen", "bedroom",
+                         "livingroom", "bathroom", "garage", "other". Include
+                         each distinct affected room once. Map roof, basement,
+                         attic, exterior, and other unlisted-but-roomlike areas
+                         to "other". Do NOT map purely structural components
+                         that are not themselves a room or area with contents —
+                         e.g. "foundation", "walls", "ceiling", "wiring",
+                         "plumbing" — these should simply be omitted, not mapped
+                         to "other". Return null if no affected area/room is
+                         mentioned. Match whole room names only; never infer
+                         "den" from "garden".
