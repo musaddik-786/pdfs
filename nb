@@ -1,1 +1,14 @@
-"Someone broke into my house last night around 11:30 PM while we were away. The back door was forced open and they took a TV and a laptop from the living room. Nobody was home at the time. This is pretty severe, I'd estimate about $3,500 in losses."
+SELECT id, policy_number, loss_type, cause_of_loss, area_affected,
+       date_of_loss, time_of_loss, sudden_vs_gradual, occupancy_at_loss,
+       severity, estimated_cost, status, created_at, submitted_at
+FROM fnol_submissions
+WHERE policy_number = '73-400676'
+ORDER BY created_at DESC
+LIMIT 1;
+
+SELECT id, claim_number, gw_claim_id, policy_number, loss_type,
+       short_description, severity, estimated_cost, status, filed_at
+FROM claims
+WHERE policy_number = '73-400676'
+ORDER BY filed_at DESC
+LIMIT 1;
