@@ -1,13 +1,13 @@
-(venv) azureuser@slm-ft-t4:~/Musaddique/AgentVerse_Claims_Solution/AgentVerse_Claims_Solution/Jarvis_claims_agents_v3_copy_new$ python3 -c "
+python3 -c "
 import sys
-sys.path.insert(0, '.')
+sys.path.insert(0, 'PolicyholderAgents/MCP/common')
 from db import get_db_connection
 conn = get_db_connection()
 cur = conn.cursor()
-cur.execute(\"SELECT gw_claim_id FROM claims WHERE claim_number = '000-00-000365'\")
+cur.execute('SELECT gw_claim_id FROM claims WHERE claim_number = %s', ('000-00-000365',))
 print(repr(cur.fetchone()['gw_claim_id']))
 "
-Traceback (most recent call last):
-  File "<string>", line 4, in <module>
-ModuleNotFoundError: No module named 'db'
-(venv) azureuser@slm-ft-t4:~/Musaddique/AgentVerse_Claims_Solution/AgentVerse_Claims_Solution/Jarvis_claims_agents_v3_copy_new$ 
+
+curl -X POST http://localhost:3320/api/v1/update_claim_data/api/update_claim_data \
+  -H "Content-Type: application/json" \
+  -d "{\"gw_claim_id\": \"PASTE_EXACT_ID_FROM_STEP_1\"}"
