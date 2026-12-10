@@ -1,4 +1,54 @@
-python3 -c "
+anyio.ClosedResourceError
+INFO:     127.0.0.1:43524 - "POST /api/v1/segmentation/mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43524 - "POST /api/v1/segmentation/mcp HTTP/1.1" 202 Accepted
+INFO:     127.0.0.1:43542 - "POST /api/v1/segmentation/mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43542 - "POST /api/v1/segmentation/mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43542 - "DELETE /api/v1/segmentation/mcp HTTP/1.1" 200 OK
+ERROR:mcp.server.streamable_http:Error in standalone SSE writer
+Traceback (most recent call last):
+  File "/home/azureuser/Musaddique/AgentVerse_Claims_Solution/AgentVerse_Claims_Solution/venv/lib/python3.12/site-packages/mcp/server/streamable_http.py", line 765, in standalone_sse_writer
+    async for event_message in standalone_stream_reader:
+  File "/home/azureuser/Musaddique/AgentVerse_Claims_Solution/AgentVerse_Claims_Solution/venv/lib/python3.12/site-packages/anyio/abc/_streams.py", line 37, in __anext__
+    return await self.receive()
+           ^^^^^^^^^^^^^^^^^^^^
+  File "/home/azureuser/Musaddique/AgentVerse_Claims_Solution/AgentVerse_Claims_Solution/venv/lib/python3.12/site-packages/anyio/streams/memory.py", line 141, in receive
+    raise ClosedResourceError from None
+anyio.ClosedResourceError
+INFO:     127.0.0.1:58642 - "POST /api/v1/segmentation/mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58642 - "POST /api/v1/segmentation/mcp HTTP/1.1" 202 Accepted
+INFO:     127.0.0.1:58664 - "POST /api/v1/segmentation/mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58664 - "POST /api/v1/segmentation/mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58664 - "DELETE /api/v1/segmentation/mcp HTTP/1.1" 200 OK
+ERROR:mcp.server.streamable_http:Error in standalone SSE writer
+Traceback (most recent call last):
+  File "/home/azureuser/Musaddique/AgentVerse_Claims_Solution/AgentVerse_Claims_Solution/venv/lib/python3.12/site-packages/mcp/server/streamable_http.py", line 765, in standalone_sse_writer
+    async for event_message in standalone_stream_reader:
+  File "/home/azureuser/Musaddique/AgentVerse_Claims_Solution/AgentVerse_Claims_Solution/venv/lib/python3.12/site-packages/anyio/abc/_streams.py", line 37, in __anext__
+    return await self.receive()
+           ^^^^^^^^^^^^^^^^^^^^
+  File "/home/azureuser/Musaddique/AgentVerse_Claims_Solution/AgentVerse_Claims_Solution/venv/lib/python3.12/site-packages/anyio/streams/memory.py", line 141, in receive
+    raise ClosedResourceError from None
+anyio.ClosedResourceError
+INFO:     127.0.0.1:34494 - "POST /api/v1/claim_status/mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:34494 - "POST /api/v1/claim_status/mcp HTTP/1.1" 202 Accepted
+INFO:     127.0.0.1:34500 - "POST /api/v1/claim_status/mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:34500 - "POST /api/v1/claim_status/mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:34500 - "DELETE /api/v1/claim_status/mcp HTTP/1.1" 200 OK
+ERROR:mcp.server.streamable_http:Error in standalone SSE writer
+Traceback (most recent call last):
+  File "/home/azureuser/Musaddique/AgentVerse_Claims_Solution/AgentVerse_Claims_Solution/venv/lib/python3.12/site-packages/mcp/server/streamable_http.py", line 765, in standalone_sse_writer
+    async for event_message in standalone_stream_reader:
+  File "/home/azureuser/Musaddique/AgentVerse_Claims_Solution/AgentVerse_Claims_Solution/venv/lib/python3.12/site-packages/anyio/abc/_streams.py", line 37, in __anext__
+    return await self.receive()
+           ^^^^^^^^^^^^^^^^^^^^
+  File "/home/azureuser/Musaddique/AgentVerse_Claims_Solution/AgentVerse_Claims_Solution/venv/lib/python3.12/site-packages/anyio/streams/memory.py", line 141, in receive
+    raise ClosedResourceError from None
+anyio.ClosedResourceError
+INFO:     127.0.0.1:45296 - "POST /api/v1/update_claim_data/api/update_claim_data HTTP/1.1" 404 Not Found
+
+
+
+vis_claims_agents_v3_copy_new$ python3 -c "
 import sys
 sys.path.insert(0, 'PolicyholderAgents/MCP/common')
 from db import get_db_connection
@@ -7,7 +57,8 @@ cur = conn.cursor()
 cur.execute('SELECT gw_claim_id FROM claims WHERE claim_number = %s', ('000-00-000365',))
 print(repr(cur.fetchone()['gw_claim_id']))
 "
-
-curl -X POST http://localhost:3320/api/v1/update_claim_data/api/update_claim_data \
+'cc:SfTmUCHjOt3E3Jjrhu-3-'
+(venv) azureuser@slm-ft-t4:~/Musaddique/AgentVerse_Claims_Solution/AgentVerse_Claims_Solution/Jarvis_claims_agents_v3_copy_new$ curl -X POST http://localhost:3320/api/v1/update_claim_data/api/update_claim_data \
   -H "Content-Type: application/json" \
   -d "{\"gw_claim_id\": \"PASTE_EXACT_ID_FROM_STEP_1\"}"
+{"detail":"No claim found in the local database for Guidewire ID 'PASTE_EXACT_ID_FROM_STEP_1'"}(venv) azureuser@slm-ft-t4:~/Musaddique/AgentVerse_Claims_Solution/AgentVerse_Claims_Solution/Jarvis_claims_agents_v3_copy_new$ 
