@@ -1,23 +1,138 @@
-- cause_of_loss   : The specific mechanism or detail of how the loss happened
-                     (e.g. "burst pipe", "electrical fault", "fallen tree",
-                     "foundation cracked and bathroom tiles damaged"). Extract
-                     the actual descriptive detail from the text — never just
-                     restate loss_type verbatim (e.g. for an earthquake, do not
-                     return "earthquake" as the cause; describe what it did,
-                     such as "cracked the foundation"). Only fall back to
-                     repeating loss_type if the message truly gives no further
-                     detail beyond naming the loss type itself.
-- date_of_loss    : Date when loss occurred (ISO format YYYY-MM-DD if determinable) — resolve relative to [TODAY:], never guessed
-- time_of_loss    : Time of loss (HH:MM 24h if determinable)
-- area_affected   : Room or area affected (e.g. "kitchen", "roof", "living room")
-- area_affected_rooms : Comma-separated room codes from "kitchen", "bedroom",
-                         "livingroom", "bathroom", "garage", "other". Include
-                         each distinct affected room once. Map roof, basement,
-                         attic, exterior, and other unlisted-but-roomlike areas
-                         to "other". Do NOT map purely structural components
-                         that are not themselves a room or area with contents —
-                         e.g. "foundation", "walls", "ceiling", "wiring",
-                         "plumbing" — these should simply be omitted, not mapped
-                         to "other". Return null if no affected area/room is
-                         mentioned. Match whole room names only; never infer
-                         "den" from "garden".
+Here they are, ready to paste directly into the chat box one at a time — same format as your file: policy number on line 1, blank line, then the description.
+
+---
+
+**Test 1 — Fire**
+```
+73-400676
+
+I had a fire incident at 9 AM while I was at home. The incident occurred in the kitchen and caused damage to the flooring and cabinets. This happened today. It happened all of a sudden, and the damage was serious. I am very stressed.
+```
+
+**Test 2 — Water damage**
+```
+73-400676
+
+A pipe burst in my bedroom early this morning around 7 AM. I was home at the time. Water flooded the carpet and the walls are damp. It happened suddenly and I'm quite worried about the mold risk.
+```
+
+**Test 3 — Hurricane**
+```
+73-400676
+
+A hurricane hit our area yesterday evening around 6 PM. I was at home when it happened. The storm damaged the roof and part of the garage. It was sudden and very severe, I'm still shaken up.
+```
+
+**Test 4 — Burglary**
+```
+73-400676
+
+Someone broke into my house last night while I was away. They entered through the living room window and stole several items. I came home this morning and found everything disturbed. I'm extremely upset and anxious.
+```
+
+**Test 5 — Explosion**
+```
+73-400676
+
+There was an explosion in my garage this afternoon around 2 PM. I was not at home when it happened. The blast damaged the walls and shattered nearby windows. It was sudden and the damage looks serious.
+```
+
+**Test 6 — Earthquake**
+```
+73-400676
+
+An earthquake hit this morning around 5 AM while I was asleep at home. It cracked the foundation and damaged the bathroom tiles. It happened without warning and I'm still quite rattled.
+```
+
+**Test 7 — Unmapped loss cause (fallback check)**
+```
+73-400676
+
+A tree fell on my car in the driveway yesterday afternoon. I was at home at the time. There's visible damage but I'm not sure how to describe the cause exactly. I'm frustrated about the whole situation.
+```
+
+**Test 8 — Multi-room damage**
+```
+73-400676
+
+A fire broke out today around noon while I was home. It started in the kitchen and spread toward the bedroom, and some smoke damage reached the roof as well. It happened suddenly and the damage is severe.
+```
+
+**Test 9 — Garden/den false-positive guard**
+```
+73-400676
+
+Yesterday evening, strong winds damaged my garden and the den area badly. I was home when it happened. It was sudden and I'm stressed about the cleanup.
+```
+
+**Test 10 — Occupied at loss**
+```
+73-400676
+
+I was home when the fire started in my kitchen this morning. It happened suddenly and the damage is moderate. I'm anxious but trying to stay calm.
+```
+
+**Test 11 — Vacant at loss**
+```
+73-400676
+
+Nobody was home when the water pipe burst in the bathroom last night. I discovered it this morning when I returned. It's a big mess and I'm quite worried.
+```
+
+**Test 12 — Occupancy not mentioned**
+```
+73-400676
+
+My kitchen caught fire today and caused serious damage to the cabinets. It happened suddenly. I'm very distressed and need help right away.
+```
+
+**Test 13 — Relative date: "today"**
+```
+73-400676
+
+A small explosion happened in my garage today around 3 PM. I was home at the time. It was sudden and caused moderate damage. I'm shaken but okay.
+```
+
+**Test 14 — Relative date: "yesterday"**
+```
+73-400676
+
+My house flooded yesterday after a pipe burst in the bedroom. I was home when it happened. The damage is significant and I'm very stressed.
+```
+
+**Test 15 — Relative date: "last Tuesday"**
+```
+73-400676
+
+A hurricane damaged my roof last Tuesday evening. I was at home at the time. The damage was severe and sudden, and I'm still dealing with the stress of it.
+```
+
+**Test 16 — No date mentioned at all**
+```
+73-400676
+
+My kitchen caught fire and the cabinets were badly damaged. I was home when it happened. It happened suddenly and I'm extremely stressed, I'm not sure exactly when it started.
+```
+
+**Test 17 — Specific calendar date**
+```
+73-400676
+
+A burglary happened at my home on March 3rd. I was not home at the time. They broke in through the living room and took several valuables. I'm very anxious about it.
+```
+
+**Test 18 — Gradual, not sudden**
+```
+73-400676
+
+Mold has been slowly spreading in my bathroom over the past few weeks due to a slow leak. I've been home the whole time. It's a gradual issue but the damage is now serious and I'm quite stressed.
+```
+
+**Test 19 — Minimal / vague input**
+```
+73-400676
+
+Something happened at my house and there's damage. I'm not sure what caused it. I'm quite stressed about the whole thing.
+```
+
+Run each one through the UI one at a time (submit, check the DB row, then move to the next), and note the resulting `loss_type`, `area_affected_rooms`, `occupancy_at_loss`, and `date_of_loss` for each against what's expected from the tables I gave earlier. Want me to also convert Tests for rooms 20 (every single room alias individually) into this same paste-ready format, or is this set enough to start with?
