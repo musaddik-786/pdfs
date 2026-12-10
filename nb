@@ -1,39 +1,59 @@
-Confirmed — with the fixes, it's down to exactly the two external blockers (incident limit €50, and the authority issue), nothing code-related. Moving to Test 3.
+Got it — full sequence, same as Test 2, nothing abstracted.
 
 ## Test 3 — Hurricane
 
-Paste this into the FNOL chat:
-
+**1. Paste into FNOL chat:**
 ```
 73-400676
 
 A hurricane hit yesterday and tore off part of our roof, and the garage got flooded too. We weren't home at the time.
 ```
 
-**Step 1 — after chat extraction, check `fnol_submissions`:**
+**2. Run this in the SQL tool right after submitting the chat message:**
+```sql
+SELECT fnol_number, loss_type, loss_type_source, date_of_loss, time_of_loss,
+       area_affected, area_affected_rooms, area_affected_rooms_source,
+       occupancy_at_loss, sudden_vs_gradual, severity, overall_confidence
+FROM fnol_submissions
+ORDER BY created_at DESC LIMIT 1;
+```
+Check: `loss_type = Hurricane`, `area_affected_rooms` contains both `other` and `garage`, `occupancy_at_loss` = not occupied, `date_of_loss` = yesterday's real date.
 
-| Column | Expected |
-|---|---|
-| `loss_type` | `Hurricane` |
-| `area_affected_rooms` | `other,garage` (roof → other, garage → garage — both present, order may vary) |
-| `date_of_loss` | yesterday's real date |
-| `occupancy_at_loss` | not occupied / `No` |
+**3. Click "Submit FNOL" in the UI, then run:**
+```sql
+SELECT claim_number, gw_claim_id, loss_type, short_description, policy_number
+FROM claims
+ORDER BY filed_at DESC LIMIT 1;
+```
+Copy the `gw_claim_id` value from this result — don't retype it, copy-paste it (same lesson as Test 2).
 
-**Step 2 — after clicking Submit FNOL, check `claims`:**
-
-| Column | Expected |
-|---|---|
-| `gw_claim_id` | non-null, `cc:...` |
-| `loss_type` | `Hurricane` |
-
-**Step 3 — call `update_claim_data` with that `gw_claim_id`:**
-
+**4. Call `update_claim_data` in the terminal (same server, port 3320):**
 ```bash
-curl -X POST http://localhost:3320/api/v1/update_claim_data/api/update_claim_data -H "Content-Type: application/json" -d '{"gw_claim_id": "PASTE_THE_REAL_ID_HERE"}'
+curl -X POST http://localhost:3320/api/v1/update_claim_data/api/update_claim_data -H "Content-Type: application/json" -d "{\"gw_claim_id\": \"PASTE_GW_CLAIM_ID_HERE\"}"
+```
+Expected: `{"success":true,...,"updated_fields":["lossCause","lossLocation","DwellingIncident"]}`.
+
+**5. Seed the two amount tables (new claim_id this time — use the `claim_number` from step 3's result, not `000-00-000337`):**
+```sql
+INSERT INTO adjuster_findings (
+    claim_id, adjuster_name, cause_of_loss, coverage_confirmed,
+    fraud_risk, repair_vs_replace, adjusted_reserve, findings_date
+)
+VALUES (
+    'PASTE_CLAIM_NUMBER_HERE', 'Trevor Gunderson', 'Hurricane', 'Yes',
+    'Low', 'Repair', 8000.00, NOW()
+);
+
+INSERT INTO loss_estimation_outputs (claim_id, net_payable, created_at)
+VALUES ('PASTE_CLAIM_NUMBER_HERE', 6000.00, NOW());
 ```
 
-Expected: `success: true`, `updated_fields` containing `lossCause`, `lossLocation`, `DwellingIncident`.
+**6. Run `process_claim_payment`:**
+```bash
+curl -X POST http://localhost:3320/api/v1/process_claim_payment/process_claim_payment -H "Content-Type: application/json" -d "{\"gw_claim_id\": \"PASTE_GW_CLAIM_ID_HERE\"}"
+```
+Expect it to succeed through `risk_unit_id`, `coverage_id`, `insured_id`, `exposure_id`, then fail at `reserve_set` with the same authority error — that's expected and already-known, not a new bug. Note the new `exposure_id` it returns.
 
-Then verify in ClaimCenter the same way as Test 2: Loss Cause = Hurricane, and **two** Dwelling Incident room-damage entries (not one) — that's the specific thing this test is checking, multi-room mapping.
+**7. Check ClaimCenter directly** for this new claim: Loss Cause = Hurricane, and two Dwelling Incident entries (roof → "other", garage → "garage") — that's the one thing unique to this test versus Test 2.
 
-Go ahead and run it.
+Go ahead and run steps 1–3 first and paste the two SQL results — then we'll continue to steps 4–7.
