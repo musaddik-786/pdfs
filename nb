@@ -1,14 +1,1 @@
-        # This application only supports Homeowners claims — reject any other
-        # line of business here, at lookup time, rather than letting it reach
-        # the FNOL chat or claim creation and fail later/inconsistently.
-        product_name = parsed.get("product_name") or ""
-        if "Homeowners" not in product_name:
-            return {
-                "found": False,
-                "policy": None,
-                "error": (
-                    f"Policy '{policy_number}' is a {product_name or 'non-Homeowners'} "
-                    "policy — this application only supports Homeowners claims."
-                ),
-                "raw_gw_response": raw,
-            }
+A fire broke out today around noon while I was home. It started in the kitchen and spread toward the bedroom, and some smoke damage reached the roof as well. It happened suddenly and the damage is severe."
