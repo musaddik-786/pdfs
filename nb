@@ -1,3 +1,21 @@
-sudo docker exec -it agentverse_claims_solution-policyholder-mcp-1 env | grep AZURE_PG
+`fnolId` only gets set when the backend actually returns a real numeric id (`data.id > 0`), so it genuinely got `1` from somewhere — meaning the row either existed briefly and then vanished, or got created and immediately overwritten/deleted. Let's narrow this down. Run these:
 
-SELECT id, fnol_number, status FROM fnol_submissions ORDER BY id;
+**1. Check if the table got reset/truncated — look at current row count and the ID range:**
+```sql
+SELECT MIN(id), MAX(id), COUNT(*) FROM fnol_submissions;
+```
+If this shows IDs starting way higher than 1 (e.g., 400+), that confirms `id=1` is long gone — probably created weeks ago and deleted since, or the sequence just never had a surviving row 1. If it shows the table is nearly empty with low IDs, the table may have been recently wiped.
+
+**2. Check whether anything in this codebase deletes `fnol_submissions` rows at all** (something I haven't checked yet):
+```bash
+sudo docker exec -it agentverse_claims_solution-policyholder-mcp-1 grep -rn "DELETE FROM fnol_submissions\|DROP TABLE.*fnol_submissions" /app 2>/dev/null
+```
+(adjust `/app` if the code lives elsewhere in the container — check with `sudo docker exec -it agentverse_claims_solution-policyholder-mcp-1 ls /` first if unsure of the path)
+
+**3. Check when this specific container was last restarted, and whether its startup does anything destructive to this table:**
+```bash
+sudo docker inspect agentverse_claims_solution-policyholder-mcp-1 --format '{{.State.StartedAt}}'
+```
+Compare that timestamp to roughly when you started testing today — if the container restarted recently (matches "Up 3 hours" from your `docker ps`), and if its startup `init_db()` logic does anything beyond `CREATE TABLE IF NOT EXISTS`, that would explain IDs disappearing.
+
+Run query 1 first — that single result will tell us a lot about whether this is "table got wiped" vs. "id=1 never really existed and something else returned a wrong id".
