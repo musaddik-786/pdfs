@@ -1,12 +1,13 @@
-azureuser@slm-ft-t4:~/Musaddique$ cd AgentVerse_Claims_Solution/ 
-azureuser@slm-ft-t4:~/Musaddique/AgentVerse_Claims_Solution$ cd AgentVerse_Claims_Solution/
-azureuser@slm-ft-t4:~/Musaddique/AgentVerse_Claims_Solution/AgentVerse_Claims_Solution$ grep -A 5 "Guidewire CC PATCH\|GuidewireUpdateError\|update_claim_data" ~/.bash_history 2>/dev/null
-curl -X POST http://localhost:3320/api/v1/update_claim_data/api/update_claim_data -H "Content-Type: application/json" -d "{\"cc:SzlVIGJqqufjbqgyKryy9\": \"PASTE_GW_CLAIM_ID_HERE\"}"
-clear
-curl -X POST http://localhost:3320/api/v1/update_claim_data/api/update_claim_data -H "Content-Type: application/json" -d "{\"gw_claim_id\": \"cc:SzlVIGJqqufjbqgyKryy9\"}"
-clear
-curl -X POST http://localhost:3320/api/v1/process_claim_payment/process_claim_payment -H "Content-Type: application/json" -d "{\"gw_claim_id\": \"PASTE_GW_CLAIM_ID_HERE\"}"
-curl -X POST http://localhost:3320/api/v1/process_claim_payment/process_claim_payment -H "Content-Type: application/json" -d "{\"gw_claim_id\": \"cc:SzlVIGJqqufjbqgyKryy9\"}"
-cd AgentVerse_Claims_Solution/
-source venv/bin/activate
-azureuser@slm-ft-t4:~/Musaddique/AgentVerse_Claims_Solution/AgentVerse_Claims_Solution$ 
+python3 -c "
+import sys
+sys.path.insert(0, '.')
+from db import get_db_connection
+conn = get_db_connection()
+cur = conn.cursor()
+cur.execute(\"SELECT gw_claim_id FROM claims WHERE claim_number = '000-00-000365'\")
+print(repr(cur.fetchone()['gw_claim_id']))
+"
+
+curl -X POST http://localhost:3320/api/v1/update_claim_data/api/update_claim_data \
+  -H "Content-Type: application/json" \
+  -d "{\"gw_claim_id\": \"PASTE_EXACT_ID_FROM_STEP_1\"}"
