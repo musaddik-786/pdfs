@@ -1,8 +1,4 @@
-azureuser@DeployAgentVerseSolution:~/Ramakrishna$ sudo docker exec -it agentverse_claims_solution-policyholder-mcp-1 grep -rn "DELETE FROM fnol_submissions\|DROP TABLE.*fnol_submissions" /app 2>/dev/null
-/app/MCP/voice_text_intake_mcp/fnol_handler.py:108:#             f"DELETE FROM fnol_submissions WHERE id IN ({placeholders})",
-/app/MCP/voice_text_intake_mcp/fnol_handler.py:845:            f"DELETE FROM fnol_submissions WHERE id IN ({placeholders})",
-grep: /app/MCP/voice_text_intake_mcp/__pycache__/fnol_handler.cpython-314.pyc: binary file matches
-grep: /app/MCP/voice_text_intake_mcp/__pycache__/fnol_handler.cpython-311.pyc: binary file matches
-azureuser@DeployAgentVerseSolution:~/Ramakrishna$ sudo docker inspect agentverse_claims_solution-policyholder-mcp-1 --format '{{.State.StartedAt}}'
-2026-12-10T05:44:01.175707935Z
-azureuser@DeployAgentVerseSolution:~/Ramakrishna$ 
+sudo docker ps -a
+
+
+sudo docker compose -f /home/azureuser/Ramakrishna/AgentVerse_Claims_Solution/docker-compose.yml logs --tail=200 -f policyholder-mcp
