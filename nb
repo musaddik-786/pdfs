@@ -1,14 +1,11 @@
-SELECT id, policy_number, loss_type, cause_of_loss, area_affected,
-       date_of_loss, time_of_loss, sudden_vs_gradual, occupancy_at_loss,
-       severity, estimated_cost, status, created_at, submitted_at
-FROM fnol_submissions
-WHERE policy_number = '73-400676'
-ORDER BY created_at DESC
-LIMIT 1;
+"There was an explosion in my garage this afternoon around 2 PM. I was not at home when it happened. The blast damaged the walls and shattered nearby windows. It was sudden and the damage looks serious."
 
-SELECT id, claim_number, gw_claim_id, policy_number, loss_type,
-       short_description, severity, estimated_cost, status, filed_at
+SELECT fnol_number, loss_type, loss_type_source, date_of_loss, time_of_loss,
+       area_affected, area_affected_rooms, area_affected_rooms_source,
+       occupancy_at_loss, sudden_vs_gradual, severity, overall_confidence
+FROM fnol_submissions
+ORDER BY created_at DESC LIMIT 1;
+
+SELECT claim_number, gw_claim_id, loss_type, short_description, policy_number
 FROM claims
-WHERE policy_number = '73-400676'
-ORDER BY filed_at DESC
-LIMIT 1;
+ORDER BY filed_at DESC LIMIT 1;
