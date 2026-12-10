@@ -1,15 +1,13 @@
-Got it — full sequence, same as Test 2, nothing abstracted.
-
-## Test 3 — Hurricane
+## Test 4 — Burglary
 
 **1. Paste into FNOL chat:**
 ```
 73-400676
 
-A hurricane hit yesterday and tore off part of our roof, and the garage got flooded too. We weren't home at the time.
+Someone broke into our living room window overnight and stole some electronics. I came home yesterday morning and found the mess.
 ```
 
-**2. Run this in the SQL tool right after submitting the chat message:**
+**2. Run right after the chat response:**
 ```sql
 SELECT fnol_number, loss_type, loss_type_source, date_of_loss, time_of_loss,
        area_affected, area_affected_rooms, area_affected_rooms_source,
@@ -17,31 +15,31 @@ SELECT fnol_number, loss_type, loss_type_source, date_of_loss, time_of_loss,
 FROM fnol_submissions
 ORDER BY created_at DESC LIMIT 1;
 ```
-Check: `loss_type = Hurricane`, `area_affected_rooms` contains both `other` and `garage`, `occupancy_at_loss` = not occupied, `date_of_loss` = yesterday's real date.
+Check: `loss_type = burglary`, `area_affected_rooms = livingroom`, `date_of_loss` = yesterday's real date. `occupancy_at_loss` is genuinely ambiguous here ("came home and found it" doesn't confirm whether anyone was home overnight during the break-in) — don't assume a value, just record whatever it actually extracted.
 
-**3. Click "Submit FNOL" in the UI, then run:**
+**3. Click "Submit FNOL", then run:**
 ```sql
 SELECT claim_number, gw_claim_id, loss_type, short_description, policy_number
 FROM claims
 ORDER BY filed_at DESC LIMIT 1;
 ```
-Copy the `gw_claim_id` value from this result — don't retype it, copy-paste it (same lesson as Test 2).
+Copy the `gw_claim_id` and `claim_number` from the result — don't retype them.
 
-**4. Call `update_claim_data` in the terminal (same server, port 3320):**
+**4. Call `update_claim_data`:**
 ```bash
 curl -X POST http://localhost:3320/api/v1/update_claim_data/api/update_claim_data -H "Content-Type: application/json" -d "{\"gw_claim_id\": \"PASTE_GW_CLAIM_ID_HERE\"}"
 ```
-Expected: `{"success":true,...,"updated_fields":["lossCause","lossLocation","DwellingIncident"]}`.
+Expected: `success:true`, `updated_fields` = `lossCause`, `lossLocation`, `DwellingIncident`.
 
-**5. Seed the two amount tables (new claim_id this time — use the `claim_number` from step 3's result, not `000-00-000337`):**
+**5. Seed amounts (use this test's own `claim_number`):**
 ```sql
 INSERT INTO adjuster_findings (
     claim_id, adjuster_name, cause_of_loss, coverage_confirmed,
     fraud_risk, repair_vs_replace, adjusted_reserve, findings_date
 )
 VALUES (
-    'PASTE_CLAIM_NUMBER_HERE', 'Trevor Gunderson', 'Hurricane', 'Yes',
-    'Low', 'Repair', 8000.00, NOW()
+    'PASTE_CLAIM_NUMBER_HERE', 'Trevor Gunderson', 'burglary', 'Yes',
+    'Low', 'Replace', 8000.00, NOW()
 );
 
 INSERT INTO loss_estimation_outputs (claim_id, net_payable, created_at)
@@ -52,8 +50,8 @@ VALUES ('PASTE_CLAIM_NUMBER_HERE', 6000.00, NOW());
 ```bash
 curl -X POST http://localhost:3320/api/v1/process_claim_payment/process_claim_payment -H "Content-Type: application/json" -d "{\"gw_claim_id\": \"PASTE_GW_CLAIM_ID_HERE\"}"
 ```
-Expect it to succeed through `risk_unit_id`, `coverage_id`, `insured_id`, `exposure_id`, then fail at `reserve_set` with the same authority error — that's expected and already-known, not a new bug. Note the new `exposure_id` it returns.
+Expect steps 1–4 to succeed (new `exposure_id`), then fail at `reserve_set` with the known authority error — that's expected, not a new issue.
 
-**7. Check ClaimCenter directly** for this new claim: Loss Cause = Hurricane, and two Dwelling Incident entries (roof → "other", garage → "garage") — that's the one thing unique to this test versus Test 2.
+**7. Check ClaimCenter:** Loss Cause = Burglary, Dwelling Incident room = Living Room.
 
-Go ahead and run steps 1–3 first and paste the two SQL results — then we'll continue to steps 4–7.
+Paste the two SQL results from steps 2 and 3 first.
