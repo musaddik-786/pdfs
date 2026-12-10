@@ -1,27 +1,23 @@
-Pausing the architecture discussion — let's debug this. First, let's see what's actually running and its state. In the VS Code terminal connected to that VM, run:
-
-```bash
-docker ps -a
-```
-
-This shows every container, its status (`Up`, `Restarting`, `Exited`), and how long it's been in that state — if something's crash-looping, you'll see it immediately here.
-
-Then locate the compose file this deployment uses (if you don't already know the path):
-```bash
-find / -maxdepth 6 -iname "docker-compose.yml" 2>/dev/null
-```
-
-Once you have that, `cd` into that directory and tail the logs for the backend service(s) likely responsible for "verify your claim details" — most likely `policyholder-mcp`:
-
-```bash
-docker compose logs --tail=200 -f policyholder-mcp
-```
-
-Trigger the same action in the UI again (the one that threw the error) while this is running, and watch for the Python traceback to appear live.
-
-If you're not sure which service name is relevant, list them all first:
-```bash
-docker compose ps
-```
-
-Paste the output of `docker ps -a` first — that'll tell us immediately whether something crashed/restarted, before we even need to dig into logs.
+azureuser@DeployAgentVerseSolution:~$ cd Ramakrishna/
+azureuser@DeployAgentVerseSolution:~/Ramakrishna$ ls
+AI_Foundry_UW               AgentVerse_Claims_Solution.zip                  Agent_Verse_Rohan_historical_ticket_enrichment.zip  Life_Insurance_UW                db_backups                osticket1new
+AI_Foundry_UW.zip           Agent_Verse_3_december_demo                     CloudAgent                                          Life_Insurance_UW.zip            gw-support-v4-deployment  osticket_azure.zip
+AI_Foundry_UW_ACORD         Agent_Verse_3_december_demo.zip                 DOCKER_COMPOSE_DEPLOYMENT_GUIDE.md                  Python_3.11.2_binary             gw-support-v5-deployment  web.config
+AI_Foundry_UW_ACORD.zip     Agent_Verse_GW_Final_changes.zip                HnIClaim.pem                                        VM_Mandatory_security_packages   osticket-2026-12-01.sql
+AgentVerse_Claims_Solution  Agent_Verse_Rohan_historical_ticket_enrichment  Jarvis_claims_agents_v3_copy_new.zip                claims-solution-integration.zip  osticket.zip
+azureuser@DeployAgentVerseSolution:~/Ramakrishna$ docker ps -a
+permission denied while trying to connect to the docker API at unix:///var/run/docker.sock
+azureuser@DeployAgentVerseSolution:~/Ramakrishna$ cd AgentVerse_Claims_Solution/
+azureuser@DeployAgentVerseSolution:~/Ramakrishna/AgentVerse_Claims_Solution$ find / -maxdepth 6 -iname "docker-compose.yml" 2>/dev/null
+/home/azureuser/Ramakrishna/gw-support-v5-deployment/docker-compose.yml
+/home/azureuser/Ramakrishna/AI_Foundry_UW/docker-compose.yml
+/home/azureuser/Ramakrishna/AgentVerse_Claims_Solution/claims-solution-integration/docker-compose.yml
+/home/azureuser/Ramakrishna/AgentVerse_Claims_Solution/docker-compose.yml
+/home/azureuser/Ramakrishna/AI_Foundry_UW_ACORD/docker-compose.yml
+/home/azureuser/Ramakrishna/Life_Insurance_UW/docker-compose.yml
+/home/azureuser/Ramakrishna/gw-support-v4-deployment/docker-compose.yml
+azureuser@DeployAgentVerseSolution:~/Ramakrishna/AgentVerse_Claims_Solution$ docker compose logs --tail=200 -f policyholder-mcp
+permission denied while trying to connect to the docker API at unix:///var/run/docker.sock
+azureuser@DeployAgentVerseSolution:~/Ramakrishna/AgentVerse_Claims_Solution$ docker compose ps
+permission denied while trying to connect to the docker API at unix:///var/run/docker.sock
+azureuser@DeployAgentVerseSolution:~/Ramakrishna/AgentVerse_Claims_Solution$ 
