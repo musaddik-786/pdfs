@@ -1,11 +1,32 @@
-"There was an explosion in my garage this afternoon around 2 PM. I was not at home when it happened. The blast damaged the walls and shattered nearby windows. It was sudden and the damage looks serious."
+Got it, that resolves it — no bug then, just your own edit. **Test 5 (Explosion) is now fully PASSED.**
 
+You mean Test 6 next (Earthquake) — here it is:
+
+## Test 6 — Earthquake
+
+**1. Paste into the FNOL chat** (policy `73-400676`):
+> "An earthquake hit this morning around 5 AM while I was asleep at home. It cracked the foundation and damaged the bathroom tiles. It happened without warning and I'm still quite rattled."
+
+Review the confirm screen, then click **Confirm & Submit FNOL**.
+
+**2. Screenshot this SQL result:**
+```sql
 SELECT fnol_number, loss_type, loss_type_source, date_of_loss, time_of_loss,
        area_affected, area_affected_rooms, area_affected_rooms_source,
        occupancy_at_loss, sudden_vs_gradual, severity, overall_confidence
 FROM fnol_submissions
 ORDER BY created_at DESC LIMIT 1;
+```
+Expected: `loss_type=Earthquake`, `area_affected_rooms=bathroom`, `time_of_loss=05:00`, `occupancy_at_loss=occupied/Yes`.
 
+**3. Screenshot this SQL result:**
+```sql
 SELECT claim_number, gw_claim_id, loss_type, short_description, policy_number
 FROM claims
 ORDER BY filed_at DESC LIMIT 1;
+```
+Expected: `gw_claim_id` non-null.
+
+**4. Open the claim in ClaimCenter** and screenshot Loss Details — expect Loss Cause = **Earthquake**, Dwelling Incident with room damage = **bathroom**.
+
+Send the screenshots and I'll check them against this.
