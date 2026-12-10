@@ -1,16 +1,153 @@
-LossCause - (All types)
- 
-animalcollision, animal, bikecollision, fixedobjcoll, vehcollision, otherobjcoll, pedcollision, trainbuscoll, loadingdamage, FallingObject, earthquake, explosion, firedamage, waterdamage, glassbreakage, vandalism, rearend, riotandcivil, theftentire, theftparts, fire, wind, hail, mold, structfailure, snowice, burglary, animal_bite, broken_glass, electrical_curr, air_crash, rail_crash, water_veh_crash, construction, errors, breach, burn_scald, caught_in, cut, fall, motorvehicle, strain, striking, struck, rubbed, miscellaneous, leftcollision, assault, med_error, product, excess, rollover, personal_misconduct, professional_sports, official_duty, death, preex_med_condition, abandonment, delay, cancellation, terrorism_hijack, missed_departure, documents, hurricane
- 
-not sure how many works (because those are linked to LOB types), but sending you all the available list
- 
-room type ->
- 
-kitchen, bedroom, livingroom, bathroom, garage, other
- 
-occupancyType ->
- 
-occupied (means yes)
-vacant (means no)
-underConst
-  
+
+"""
+voice_handler.py
+─────────────────
+Structured FNOL field extraction via Azure OpenAI chat.
+
+Field Extraction:
+  Uses Azure OpenAI (gpt-5.1) to extract structured FNOL fields from
+  plain text (typed input or browser-transcribed voice).
+"""
+
+import json
+import logging
+import os
+from datetime import datetime
+
+from dotenv import load_dotenv, find_dotenv
+from openai import AzureOpenAI
+
+load_dotenv(find_dotenv())
+
+log = logging.getLogger(__name__)
+
+AZURE_OPENAI_ENDPOINT = os.environ.get("AZURE_OPENAI_ENDPOINT", "")
+AZURE_OPENAI_API_KEY = os.environ.get("AZURE_OPENAI_API_KEY", "")
+AZURE_OPENAI_API_VERSION = os.environ.get("AZURE_OPENAI_API_VERSION", "2025-04-01-preview")
+AZURE_OPENAI_CHAT_DEPLOYMENT = os.environ.get("AZURE_OPENAI_CHAT_DEPLOYMENT", "gpt-5.1")
+
+
+def _get_openai_client() -> AzureOpenAI:
+    return AzureOpenAI(
+        api_key=AZURE_OPENAI_API_KEY,
+        api_version=AZURE_OPENAI_API_VERSION,
+        azure_endpoint=AZURE_OPENAI_ENDPOINT,
+    )
+
+
+# ──────────────────────────────────────────────────────────────────────────────
+# Structured Field Extraction via LLM
+# ──────────────────────────────────────────────────────────────────────────────
+
+_EXTRACTION_SYSTEM_PROMPT = """
+You are an insurance claims intake specialist. Your task is to extract structured
+First Notice of Loss (FNOL) information from the policyholder's text or voice transcript.
+
+A [TODAY: YYYY-MM-DD] tag is prepended to this prompt at call time — use it to
+resolve relative dates ("today", "yesterday", "last Tuesday", "this morning")
+into an absolute ISO date. Never guess a date from your own training data;
+if the input contains no date reference at all, return null for date_of_loss.
+
+Extract the following fields (return null if not mentioned):
+- loss_type       : Type of loss. Prefer these six values when the loss fits one of them
+                     (pick the closest match, matching case exactly): "Fire", "Waterdamage",
+                     "Hurricane", "burglary", "Explosion", "Earthquake".
+                     If — and only if — the loss clearly does NOT fit any of those six,
+                     pick the single best-matching code instead (exact spelling, case
+                     and underscores as shown) from this list of other valid Guidewire
+                     Homeowners loss causes: vandalism, theftentire, theftparts, mold,
+                     structfailure, glassbreakage, broken_glass, FallingObject, animal,
+                     animalcollision, snowice, electrical_curr, riotandcivil, wind, hail.
+                     This is a Homeowners-only product — never use a vehicle/auto-collision
+                     code (e.g. vehcollision, fixedobjcoll, pedcollision, rearend,
+                     motorvehicle, rollover, bikecollision) or any other line-of-business
+                     code (travel, workers' comp, liability, etc.), even if one superficially
+                     matches a detail in the narrative — those are out of scope. If nothing
+                     on either list genuinely fits, leave loss_type as whatever raw category
+                     best describes it rather than forcing a wrong code from either list.
+- cause_of_loss   : The specific mechanism or detail of how the loss happened
+                     (e.g. "burst pipe", "electrical fault", "fallen tree",
+                     "foundation cracked and bathroom tiles damaged"). Extract
+                     the actual descriptive detail from the text — never just
+                     restate loss_type verbatim (e.g. for an earthquake, do not
+                     return "earthquake" as the cause; describe what it did,
+                     such as "cracked the foundation"). Only fall back to
+                     repeating loss_type if the message truly gives no further
+                     detail beyond naming the loss type itself.
+- date_of_loss    : Date when loss occurred (ISO format YYYY-MM-DD if determinable) — resolve relative to [TODAY:], never guessed
+- time_of_loss    : Time of loss (HH:MM 24h if determinable)
+- area_affected   : Room or area affected (e.g. "kitchen", "roof", "living room")
+- area_affected_rooms : Comma-separated room codes from "kitchen", "bedroom",
+                         "livingroom", "bathroom", "garage", "other". Include
+                         each distinct affected room once. Map roof, basement,
+                         attic, exterior, and other unlisted-but-roomlike areas
+                         to "other". Do NOT map purely structural components
+                         that are not themselves a room or area with contents —
+                         e.g. "foundation", "walls", "ceiling", "wiring",
+                         "plumbing" — these should simply be omitted, not mapped
+                         to "other". Return null if no affected area/room is
+                         mentioned. Match whole room names only; never infer
+                         "den" from "garden".
+- occupancy_at_loss : Whether home was occupied — true/false/null
+- sudden_vs_gradual : "Sudden" or "Gradual" based on description
+- emotional_context : Policyholder's emotional state (e.g. "distressed", "calm", "urgent")
+- severity         : "Low", "Medium", "High", or "Critical"
+- urgency_indicator: "routine", "urgent", "emergency"
+
+For each field also provide:
+- confidence (0-100): How confident you are in the extracted value
+- source_snippet   : The exact text fragment that led to this value
+
+Return ONLY valid JSON in this exact structure:
+{
+  "fields": {
+    "<field_name>": {
+      "value": <extracted value or null>,
+      "confidence": <0-100>,
+      "source_snippet": "<text fragment or null>"
+    }
+  },
+  "overall_confidence": <0-100>,
+  "missing_mandatory_fields": ["<field_name>", ...],
+  "additional_notes": "<any other relevant observations>"
+}
+"""
+
+
+def extract_fnol_fields(raw_text: str) -> dict:
+    """
+    Uses Azure OpenAI to extract structured FNOL fields from free text
+    (either a browser-transcribed voice recording or typed input).
+
+    Returns a dict with the structure described in _EXTRACTION_SYSTEM_PROMPT,
+    including the LLM's self-reported overall_confidence as-is.
+    """
+    client = _get_openai_client()
+
+    # Same [TODAY:] grounding pattern FNOLOrchestrator/server.py uses for its
+    # own date resolution — without it, "today"/"yesterday" have nothing to
+    # resolve against and the model falls back to guessing a date from its
+    # training data (observed as stray/wrong years in date_of_loss).
+    today_str = datetime.now().strftime("%Y-%m-%d")
+    system_prompt = f"[TODAY: {today_str}]\n\n{_EXTRACTION_SYSTEM_PROMPT}"
+
+    messages = [
+        {"role": "system", "content": system_prompt},
+        {"role": "user", "content": f"Policyholder input:\n\n{raw_text}"},
+    ]
+
+    response = client.chat.completions.create(
+        model=AZURE_OPENAI_CHAT_DEPLOYMENT,
+        messages=messages,
+        temperature=0.0,
+        response_format={"type": "json_object"},
+    )
+
+    content = response.choices[0].message.content
+    try:
+        result = json.loads(content)
+    except json.JSONDecodeError:
+        log.error("LLM returned non-JSON: %s", content)
+        return {"error": "Failed to parse LLM response", "raw": content}
+
+    return result
