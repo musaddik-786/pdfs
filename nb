@@ -1,27 +1,16 @@
-anyio.ClosedResourceError
-WARNING:document_submission_mcp.handler:No claim found for claim_number=73-400676
-INFO:     127.0.0.1:37562 - "POST /api/v1/document_submission/api/documents/upload HTTP/1.1" 200 OK
-INFO:     127.0.0.1:41894 - "PATCH /api/v1/voice_text_intake/api/fnol/update_submission/495 HTTP/1.1" 200 OK
-ERROR:policy_coverage_mcp.guidewire_client:Guidewire CC POST /claim/v1/claims → HTTP 400: {"status":400,"errorCode":"gw.api.rest.exceptions.BadInputException","userMessage":"The request parameters or body had issues","developerMessage":"The request parameters or body had issues. See the details elements for exact details of the problems.","details":[{"message":"The value 'vehicle damage' was not a valid element of the 'typekey.LossCause' typelist","properties":{"parameterName":"body","parameterLocation":"body","lineNumber":1}}]}
-ERROR:voice_text_intake_router:submit_fnol error
-Traceback (most recent call last):
-  File "/home/azureuser/Musaddique/AgentVerse_Claims_Solution/AgentVerse_Claims_Solution/Jarvis_claims_agents_v3_copy_new/PolicyholderAgents/MCP/voice_text_intake_router.py", line 139, in submit_fnol
-    return fnol_handler.submit_fnol(fnol_id)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/azureuser/Musaddique/AgentVerse_Claims_Solution/AgentVerse_Claims_Solution/Jarvis_claims_agents_v3_copy_new/PolicyholderAgents/MCP/voice_text_intake_mcp/fnol_handler.py", line 1231, in submit_fnol
-    claim_number, gw_claim_id = _create_claim_in_guidewire(fnol, pd_row)
-                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/azureuser/Musaddique/AgentVerse_Claims_Solution/AgentVerse_Claims_Solution/Jarvis_claims_agents_v3_copy_new/PolicyholderAgents/MCP/voice_text_intake_mcp/fnol_handler.py", line 1185, in _create_claim_in_guidewire
-    draft = guidewire_client.create_claim(payload)
-            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/azureuser/Musaddique/AgentVerse_Claims_Solution/AgentVerse_Claims_Solution/Jarvis_claims_agents_v3_copy_new/PolicyholderAgents/MCP/policy_coverage_mcp/guidewire_client.py", line 194, in create_claim
-    return _cc_post("/claim/v1/claims", payload)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/azureuser/Musaddique/AgentVerse_Claims_Solution/AgentVerse_Claims_Solution/Jarvis_claims_agents_v3_copy_new/PolicyholderAgents/MCP/policy_coverage_mcp/guidewire_client.py", line 71, in _cc_post
-    _raise_for_status(resp, "CC POST", uri)
-  File "/home/azureuser/Musaddique/AgentVerse_Claims_Solution/AgentVerse_Claims_Solution/Jarvis_claims_agents_v3_copy_new/PolicyholderAgents/MCP/policy_coverage_mcp/guidewire_client.py", line 89, in _raise_for_status
-    resp.raise_for_status()
-  File "/home/azureuser/Musaddique/AgentVerse_Claims_Solution/AgentVerse_Claims_Solution/venv/lib/python3.12/site-packages/requests/models.py", line 1167, in raise_for_status
-    raise HTTPError(http_error_msg, response=self)
-requests.exceptions.HTTPError: 400 Client Error:  for url: https://cc-sandbox-gwcpdev.hexaware.zeta1-andromeda.guidewire.net/rest/claim/v1/claims
-INFO:     127.0.0.1:40252 - "POST /api/v1/voice_text_intake/api/fnol/submit/495 HTTP/1.1" 500 Internal Server Error
+LossCause - (All types)
+ 
+animalcollision, animal, bikecollision, fixedobjcoll, vehcollision, otherobjcoll, pedcollision, trainbuscoll, loadingdamage, FallingObject, earthquake, explosion, firedamage, waterdamage, glassbreakage, vandalism, rearend, riotandcivil, theftentire, theftparts, fire, wind, hail, mold, structfailure, snowice, burglary, animal_bite, broken_glass, electrical_curr, air_crash, rail_crash, water_veh_crash, construction, errors, breach, burn_scald, caught_in, cut, fall, motorvehicle, strain, striking, struck, rubbed, miscellaneous, leftcollision, assault, med_error, product, excess, rollover, personal_misconduct, professional_sports, official_duty, death, preex_med_condition, abandonment, delay, cancellation, terrorism_hijack, missed_departure, documents, hurricane
+ 
+not sure how many works (because those are linked to LOB types), but sending you all the available list
+ 
+room type ->
+ 
+kitchen, bedroom, livingroom, bathroom, garage, other
+ 
+occupancyType ->
+ 
+occupied (means yes)
+vacant (means no)
+underConst
+  
