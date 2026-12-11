@@ -1,58 +1,28 @@
-I was driving my vehicle and suddenly a vehicle came and hit me from behind
-Thank you, William. I've noted your description — a rear-end collision involving your vehicle and another car.
+Got it — here are the same 9 descriptions with the date referenced as "yesterday" throughout instead of specific dates.
 
-1
-Could you please tell me the date when the accident happened?
-yesterday
-Got it — I've noted the date of the accident as December 10, 2026.
+## Express 0 (deer strike, Round Rock)
+I was driving my vehicle early in the morning on Sam Bass Road in Round Rock when a deer ran out from the shoulder and struck the front passenger side of my car. It happened yesterday at around 6:41 AM. There were no injuries, no passengers in my car, and no other vehicle was involved. No public or private property was damaged, and the police were not called since it was just a minor animal strike. My car is completely safe to drive — just a dented, cracked front bumper and a chipped fog lamp trim. This is a low-severity, straightforward claim.
 
-1
-Could you please tell me approximately what time the accident occurred?
-9 AM
-Thank you — I've recorded the accident time as 9:00 AM.
+## Express 1 (deer strike, Brenham)
+I was driving south on State Highway 36 near Brenham when a deer suddenly ran out from the shoulder and struck the front passenger-side corner of my vehicle. This happened yesterday at around 6:25 AM. No one was injured, I had no passengers with me, and no other vehicle or property was involved or damaged. I didn't need to call the police since it was a minor animal strike. The car is completely safe to drive, with just a cracked and scuffed front bumper corner. This is a low-severity claim.
 
-1
-Could you please provide the accident location (address, city, or nearby landmark) where the collision occurred?
-Pune railway station
-Thank you — I've recorded the accident location as Pune railway station.
+## Express 2 (feral hog strike, Giddings)
+I was driving west on FM 1696 near Giddings at dusk when a feral hog ran out from the shoulder and struck the front driver-side corner of my car. This happened yesterday at around 6:50 PM. There were no injuries, no passengers in the vehicle, and no other vehicle or property involved. Police weren't needed since it was just an animal strike. My car is still safe to drive, with only a scraped and cracked front bumper corner. This is a low-severity claim.
 
-1
-Were any injuries reported as a result of this collision?
-no
-Thank you — I've noted that no injuries were reported.
+## Repair 0 (windshield, stone chip, Round Rock)
+I was driving north on I-35 near the SH 45 interchange in Round Rock when a stone kicked up by a truck ahead hit my windshield. It happened yesterday at around 8:52 AM. The glass cracked but stayed in place. No one was injured, I had no passengers, and no other vehicle or property was damaged. I didn't need to involve the police for this. My car is completely safe to drive — I drove it home right after. This is a standard, low-to-medium severity glass claim.
 
-1
-Were there any passengers in your vehicle at the time of the incident?
-no
-Thank you — I've recorded that no passengers were present.
+## Repair 1 (windshield, stone chip, Columbus)
+I was driving west on I-10 near Columbus when a stone thrown up by a truck ahead hit the lower passenger side of my windshield, causing a crack to run up the glass. This happened yesterday at around 10:15 AM. No injuries, no passengers, and no other vehicle or property was involved. Police weren't needed for this. The car remained completely safe to drive and I drove it home without any issue. This is a standard, low-to-medium severity glass claim.
 
-1
-Was any public or private property (other than the vehicles) damaged as a result of this accident?
-no
-Thank you — I've recorded that no property was damaged.
+## Repair 2 (windshield, stone chip, Hempstead)
+I was driving east on US-290 near Hempstead when a stone thrown up by a truck ahead struck the upper passenger side of my windshield, and cracks spread across the glass. This happened yesterday at around 3:40 PM. No one was injured, I had no passengers, and no other vehicle or property was damaged. I didn't need to call the police. My car was completely safe to drive and I drove it home carefully. This is a standard, low-to-medium severity glass claim.
 
-1
-Were police or emergency services involved in the accident?
-no
-Thank you — I've noted that police or emergency services were not involved.
+## Total Loss 0 (multi-vehicle collision, Wharton)
+I was driving west on State Highway 71 near Wharton when another vehicle pulled out and struck the front left of my car, and I was then struck again from behind by a following vehicle. This happened yesterday at around 2:20 PM. I'm glad to say there were no injuries, I had no passengers with me, and no public or private property was damaged. Police were not involved, and my car is still safe to drive despite the damage. This is a high-severity claim given the extent of the impact.
 
-1
-Is your vehicle safe to drive after the accident, or does it require repairs before being driven?
-yes
-Field	Recorded Value
-Type of Loss	Collision
-Cause of Loss	hit from behind by another vehicle
-Date of Loss	2026-12-10
-Time of Loss	09:00
-Accident Location	Pune railway station
-Collision Type	Rear-end
-Vehicles Involved	2
-Injuries Reported	No
-Passengers Present	No
-Third Party Involved	Yes
-Property Damaged	No
-Police/Emergency Involved	No
-Vehicle Safe to Drive	Yes
-Severity	Not provided
-Urgency Indicator	Not provided
-Emotional Context	Not provided
+## Total Loss 1 (rollover, Waller)
+I was driving north on FM 359 near Waller when my front left tyre suddenly blew out, causing me to lose control briefly before I was able to bring the vehicle to a stop safely off the roadway. This happened yesterday at around 4:55 PM. There were no injuries, no passengers in the car, and no public or private property was damaged. Police were not involved. My car remains safe to drive. Given the nature of the incident, I'd rate this as a high-severity claim.
+
+## Total Loss 2 (head-on collision, Navasota)
+I was driving north on State Highway 6 near Navasota when another vehicle crossed into my lane and struck the front of my car. This happened yesterday at around 2:40 PM. There were no injuries, no passengers with me, and no public or private property was damaged. Police were not involved. My car is still safe to drive. This is a high-severity claim given the force of the impact.
